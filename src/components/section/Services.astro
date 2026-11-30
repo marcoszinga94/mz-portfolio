@@ -3,32 +3,39 @@ import { Icon } from "astro-icon/components";
 import data from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
 import SectionLabel from "../ui/SectionLabel.astro";
-import WhatsAppButton from "../ui/WhatsAppButton.astro";
+
+const whatsapp = data.socialLinks.find((s) => s.name === "WhatsApp")!;
 ---
 
 <section id="servicios" class="relative scroll-mt-28">
   <SectionHeading
+    index="01"
+    eyebrow="Servicios"
     title="Lo que puedo hacer por tu negocio"
     description="Soluciones digitales a medida, desde la idea hasta el soporte continuo."
   />
 
   <div class="relative mt-12">
     <SectionLabel text="Servicios" />
+
     <div class="grid gap-6 md:grid-cols-3">
       {data.servicios.map((servicio, index) => (
         <article
           data-reveal
           data-reveal-delay={index * 100}
-          class="flex flex-col rounded-2xl border border-borde bg-superficie p-6"
+          class="group relative flex flex-col overflow-hidden rounded-2xl border border-borde bg-superficie/60 p-6 transition-all duration-500 ease-fluid hover:-translate-y-1 hover:border-acento/40"
         >
-          <span class="grid size-12 place-items-center rounded-xl bg-elevada text-acento">
-            <Icon name={servicio.icono} class="size-6" />
-          </span>
+          <div class="flex items-start justify-between gap-4">
+            <span class="grid size-12 place-items-center rounded-xl border border-borde bg-elevada text-acento transition-colors duration-500 ease-fluid group-hover:border-acento/40 group-hover:bg-acento/10">
+              <Icon name={servicio.icono} class="size-6" />
+            </span>
+            <span class="text-xs font-semibold tracking-widest text-claro/30">0{index + 1}</span>
+          </div>
 
           <h3 class="mt-6 text-xl font-bold">{servicio.nombre}</h3>
           <p class="mt-2 leading-relaxed text-claro/70">{servicio.descripcion}</p>
 
-          <ul class="mt-6 flex-1 space-y-3">
+          <ul class="mt-6 flex-1 space-y-3 border-t border-borde pt-6">
             {servicio.caracteristicas.map((caracteristica) => (
               <li class="flex items-start gap-3 text-sm text-claro/80">
                 <Icon name="ph:check" class="mt-0.5 size-4 shrink-0 text-acento" />
@@ -37,13 +44,20 @@ import WhatsAppButton from "../ui/WhatsAppButton.astro";
             ))}
           </ul>
 
-          <div class="mt-8">
-            <WhatsAppButton
-              message={`Hola Marcos, me interesa tu servicio de ${servicio.nombre}. ¿Me podés pasar un presupuesto?`}
-              label="Pedir presupuesto"
-              className="w-full"
+          <a
+            href={`${whatsapp.url}?text=${encodeURIComponent(
+              `Hola Marcos, me interesa tu servicio de ${servicio.nombre}. ¿Me podés pasar un presupuesto?`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/link mt-8 inline-flex items-center gap-2 text-sm font-semibold text-acento transition-colors duration-300 ease-fluid hover:text-medio"
+          >
+            Consultar
+            <Icon
+              name="ph:arrow-right"
+              class="size-4 transition-transform duration-300 ease-fluid group-hover/link:translate-x-1"
             />
-          </div>
+          </a>
         </article>
       ))}
     </div>

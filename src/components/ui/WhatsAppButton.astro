@@ -22,7 +22,7 @@ const url = `${whatsapp.url}?text=${encodeURIComponent(message)}`;
   href={url}
   target="_blank"
   rel="noopener noreferrer"
-  class={`inline-flex items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white transition-transform duration-300 ease-fluid hover:scale-[1.03] active:scale-[0.98] ${className}`}
+  class={`inline-flex items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white ring-1 ring-white/10 transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:bg-medio active:translate-y-0 active:scale-[0.99] ${className}`}
 >
   <Icon name="ph:whatsapp-logo" class="size-5" />
   {label}

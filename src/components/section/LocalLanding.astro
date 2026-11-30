@@ -1,6 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
-import data from "../../data/cv";
+import data, { proyectosPublicos } from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
 import WhatsAppButton from "../ui/WhatsAppButton.astro";
 
@@ -21,6 +21,12 @@ const whatsapp = data.socialLinks.find((s) => s.name === "WhatsApp")!;
 const waUrl = `${whatsapp.url}?text=${encodeURIComponent(
   `Hola Marcos, estoy en ${ciudad} y quiero un presupuesto para mi proyecto.`,
 )}`;
+
+const metricas = data.metricas.map((metrica) =>
+  metrica.etiqueta === "Proyectos web en producción"
+    ? { ...metrica, valor: `+${proyectosPublicos.length}` }
+    : metrica,
+);
 
 const faqSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -43,13 +49,18 @@ const breadcrumbSchema = JSON.stringify({
 ---
 
 <section class="relative scroll-mt-28">
-  <div class="flex flex-col items-start gap-6" data-reveal>
-    <p class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70">
-      <span class="size-1.5 rounded-full bg-acento"></span>
-      {ciudad}, {provincia} · Desarrollo web y software
-    </p>
+  <div class="flex flex-col items-start gap-8" data-reveal>
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
+        <span class="size-1.5 rounded-full bg-acento"></span>
+        {ciudad}, {provincia}
+      </span>
+      <span class="text-xs font-semibold tracking-widest text-claro/40 uppercase">
+        Desarrollo web y software
+      </span>
+    </div>
 
-    <h1 class="max-w-[680px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
+    <h1 class="max-w-[680px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl leading-none font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
       {heading}
     </h1>
 
@@ -59,22 +70,26 @@ const breadcrumbSchema = JSON.stringify({
       ))}
     </div>
 
-    <div class="flex flex-wrap items-center gap-4">
+    <div class="flex flex-wrap items-center gap-6">
       <a
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white transition-transform duration-300 ease-fluid hover:scale-[1.03] active:scale-[0.98]"
+        class="inline-flex items-center justify-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white ring-1 ring-white/10 transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:bg-medio active:translate-y-0 active:scale-[0.99]"
       >
         <Icon name="ph:whatsapp-logo" class="size-5" />
         Pedir presupuesto
       </a>
+
       <a
         href="/#proyectos"
-        class="inline-flex items-center gap-2 rounded-full border border-borde px-6 py-3 text-base font-semibold text-claro transition-colors duration-300 ease-fluid hover:border-acento hover:text-acento"
+        class="group inline-flex items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
       >
         Ver proyectos
-        <Icon name="ph:arrow-right" class="size-5" />
+        <Icon
+          name="ph:arrow-right"
+          class="size-4 transition-transform duration-300 ease-fluid group-hover:translate-x-1"
+        />
       </a>
     </div>
   </div>
@@ -82,6 +97,8 @@ const breadcrumbSchema = JSON.stringify({
 
 <section id="local-servicios" class="relative scroll-mt-28">
   <SectionHeading
+    index="01"
+    eyebrow="Servicios"
     title={`Qué puedo hacer por tu negocio en ${ciudad}`}
     description="Soluciones digitales a medida, desde la idea hasta el soporte continuo."
   />
@@ -91,16 +108,19 @@ const breadcrumbSchema = JSON.stringify({
       <article
         data-reveal
         data-reveal-delay={index * 100}
-        class="flex flex-col rounded-2xl border border-borde bg-superficie p-6"
+        class="group relative flex flex-col overflow-hidden rounded-2xl border border-borde bg-superficie/60 p-6 transition-all duration-500 ease-fluid hover:-translate-y-1 hover:border-acento/40"
       >
-        <span class="grid size-12 place-items-center rounded-xl bg-elevada text-acento">
-          <Icon name={servicio.icono} class="size-6" />
-        </span>
+        <div class="flex items-start justify-between gap-4">
+          <span class="grid size-12 place-items-center rounded-xl border border-borde bg-elevada text-acento transition-colors duration-500 ease-fluid group-hover:border-acento/40 group-hover:bg-acento/10">
+            <Icon name={servicio.icono} class="size-6" />
+          </span>
+          <span class="text-xs font-semibold tracking-widest text-claro/30">0{index + 1}</span>
+        </div>
 
         <h3 class="mt-6 text-xl font-bold">{servicio.nombre}</h3>
         <p class="mt-2 leading-relaxed text-claro/70">{servicio.descripcion}</p>
 
-        <ul class="mt-6 flex-1 space-y-3">
+        <ul class="mt-6 flex-1 space-y-3 border-t border-borde pt-6">
           {servicio.caracteristicas.map((caracteristica) => (
             <li class="flex items-start gap-3 text-sm text-claro/80">
               <Icon name="ph:check" class="mt-0.5 size-4 shrink-0 text-acento" />
@@ -115,19 +135,21 @@ const breadcrumbSchema = JSON.stringify({
 
 <section id="local-resultados" class="relative scroll-mt-28">
   <SectionHeading
+    index="02"
+    eyebrow="Resultados"
     title="Trabajo entregado, no promesas"
-    description="Proyectos reales en clínicas, gimnasios, agro y gestión."
+    description="Proyectos reales en clínicas, gimnasios, agro, educación, gestión y productos propios."
   />
 
-  <div class="mt-12 grid gap-6 sm:grid-cols-3">
-    {data.metricas.map((metrica, index) => (
-      <div
-        data-reveal
-        data-reveal-delay={index * 100}
-        class="rounded-2xl border border-borde bg-superficie p-8 text-center"
-      >
-        <p class="text-4xl font-extrabold text-acento">{metrica.valor}</p>
-        <p class="mt-2 text-sm text-claro/70">{metrica.etiqueta}</p>
+  <div class="mt-12 grid divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+    {metricas.map((metrica, index) => (
+      <div data-reveal data-reveal-delay={index * 100} class="p-8">
+        <p class="text-5xl font-bold tracking-tight text-claro tabular-nums sm:text-6xl">
+          {metrica.valor}
+        </p>
+        <p class="mt-4 text-xs font-semibold tracking-widest text-claro/50 uppercase">
+          {metrica.etiqueta}
+        </p>
       </div>
     ))}
   </div>
@@ -135,21 +157,32 @@ const breadcrumbSchema = JSON.stringify({
 
 <section id="local-preguntas" class="relative scroll-mt-28">
   <SectionHeading
+    index="03"
+    eyebrow="Preguntas"
     title="Preguntas frecuentes"
     description={`Lo que suelen consultarme los negocios de ${ciudad}.`}
   />
 
-  <div class="mt-12 divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
-    {faqs.map((item) => (
-      <details class="group px-6" data-reveal>
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold">
-          {item.pregunta}
+  <div class="mt-12 border-t border-borde">
+    {faqs.map((item, index) => (
+      <details class="group border-b border-borde" data-reveal>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 transition-colors duration-300 ease-fluid hover:text-acento">
+          <span class="flex items-baseline gap-4">
+            <span class="text-xs font-semibold tracking-widest text-acento">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="text-base font-semibold sm:text-lg">{item.pregunta}</span>
+          </span>
+
           <Icon
-            name="ph:caret-down"
-            class="size-5 shrink-0 text-claro/50 transition-transform duration-300 ease-fluid group-open:rotate-180"
+            name="ph:plus"
+            class="size-5 shrink-0 text-claro/40 transition-transform duration-300 ease-fluid group-open:rotate-45 group-open:text-acento"
           />
         </summary>
-        <p class="pb-5 leading-relaxed text-claro/70">{item.respuesta}</p>
+
+        <p class="max-w-2xl pr-8 pb-6 pl-8 text-base leading-relaxed text-claro/70">
+          {item.respuesta}
+        </p>
       </details>
     ))}
   </div>
@@ -157,27 +190,38 @@ const breadcrumbSchema = JSON.stringify({
 
 <section id="local-contacto" class="relative">
   <div
-    class="rounded-3xl border border-borde bg-superficie px-6 py-14 text-center sm:px-12"
+    class="rounded-3xl border border-borde bg-superficie px-6 py-16 text-center sm:px-12"
     data-reveal
   >
-    <h2 class="mx-auto max-w-[680px] text-3xl font-bold sm:text-4xl">
+    <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-widest text-acento uppercase">
+      <span>04</span>
+      <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>
+      <span>Contacto</span>
+    </p>
+
+    <h2 class="mx-auto mt-6 max-w-[680px] text-4xl font-bold tracking-tight sm:text-5xl">
       Contame tu idea y te respondo en menos de 24 horas
     </h2>
+
     <p class="mx-auto mt-4 max-w-xl leading-relaxed text-claro/70">
       Sin costo y sin compromiso. Trabajo con negocios de {ciudad} y de toda la provincia de
       Córdoba.
     </p>
 
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
       <WhatsAppButton
         message={`Hola Marcos, estoy en ${ciudad} y quiero pedirte un presupuesto.`}
         label="Hablar por WhatsApp"
       />
+
       <a
         href="/"
-        class="inline-flex items-center gap-2 rounded-full border border-borde px-6 py-3 text-base font-semibold text-claro transition-colors duration-300 ease-fluid hover:border-acento hover:text-acento"
+        class="group inline-flex items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
       >
-        <Icon name="ph:arrow-left" class="size-5" />
+        <Icon
+          name="ph:arrow-left"
+          class="size-4 transition-transform duration-300 ease-fluid group-hover:-translate-x-1"
+        />
         Volver al inicio
       </a>
     </div>

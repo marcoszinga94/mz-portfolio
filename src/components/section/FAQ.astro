@@ -17,23 +17,35 @@ const faqSchema = JSON.stringify({
 
 <section id="preguntas" class="relative scroll-mt-28">
   <SectionHeading
+    index="07"
+    eyebrow="Preguntas"
     title="Dudas frecuentes"
     description="Lo que suelen preguntarme antes de empezar un proyecto."
   />
 
   <div class="relative mt-12">
     <SectionLabel text="Preguntas" />
-    <div class="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
-      {data.faq.map((item) => (
-        <details class="group px-6" data-reveal>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold">
-            {item.pregunta}
+
+    <div class="border-t border-borde">
+      {data.faq.map((item, index) => (
+        <details class="group border-b border-borde" data-reveal>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 transition-colors duration-300 ease-fluid hover:text-acento">
+            <span class="flex items-baseline gap-4">
+              <span class="text-xs font-semibold tracking-widest text-acento">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="text-base font-semibold sm:text-lg">{item.pregunta}</span>
+            </span>
+
             <Icon
-              name="ph:caret-down"
-              class="size-5 shrink-0 text-claro/50 transition-transform duration-300 ease-fluid group-open:rotate-180"
+              name="ph:plus"
+              class="size-5 shrink-0 text-claro/40 transition-transform duration-300 ease-fluid group-open:rotate-45 group-open:text-acento"
             />
           </summary>
-          <p class="pb-5 leading-relaxed text-claro/70">{item.respuesta}</p>
+
+          <p class="max-w-2xl pr-8 pb-6 pl-8 text-base leading-relaxed text-claro/70">
+            {item.respuesta}
+          </p>
         </details>
       ))}
     </div>

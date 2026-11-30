@@ -1,10 +1,12 @@
 ---
+import { Icon } from "astro-icon/components";
 import type { MenuItem } from "../types";
 import data from "../data/cv";
 
 const menuItems: MenuItem[] = [
   { name: "Servicios", url: "/#servicios" },
   { name: "Proyectos", url: "/#proyectos" },
+  { name: "Apps", url: "/#apps" },
   { name: "Proceso", url: "/#proceso" },
   { name: "Preguntas", url: "/#preguntas" },
   { name: "Contacto", url: "/#contacto" },
@@ -15,13 +17,13 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
 ---
 
 <header class="fixed inset-x-0 top-0 z-50">
-  <div class="pointer-events-auto mx-auto mt-6 flex w-max max-w-[calc(100vw-2rem)] items-center gap-1 rounded-full border border-borde bg-superficie/70 p-2 backdrop-blur-xl">
+  <div class="pointer-events-auto mx-auto mt-6 flex w-max max-w-[calc(100vw-2rem)] items-center gap-1 rounded-full border border-borde/80 bg-superficie/60 p-2 shadow-xl shadow-black/40 backdrop-blur-xl">
     <a
       href="/#inicio"
-      class="flex items-center gap-2 rounded-full px-2 py-1 transition-colors duration-300 ease-fluid hover:bg-elevada"
+      class="group flex items-center gap-2 rounded-full px-2 py-1 transition-colors duration-300 ease-fluid hover:bg-elevada"
       aria-label="Marcos F. Zingaretti, ir al inicio"
     >
-      <span class="grid size-8 shrink-0 place-items-center rounded-full bg-acento text-sm font-extrabold text-white">
+      <span class="grid size-8 shrink-0 place-items-center rounded-full bg-acento text-sm font-extrabold text-white ring-1 ring-white/10 transition-transform duration-300 ease-fluid group-hover:scale-105">
         MZ
       </span>
       <span class="hidden pr-1 text-sm font-semibold sm:block">Marcos F. Zingaretti</span>
@@ -43,9 +45,13 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
       href={ctaUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="ml-1 hidden rounded-full bg-acento px-4 py-2 text-sm font-semibold text-white transition-transform duration-300 ease-fluid hover:scale-[1.03] active:scale-[0.98] lg:inline-flex"
+      class="group ml-1 hidden items-center gap-2 rounded-full bg-acento px-4 py-2 text-sm font-semibold text-white transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:bg-medio active:translate-y-0 lg:inline-flex"
     >
       Pedir presupuesto
+      <Icon
+        name="ph:arrow-up-right"
+        class="size-4 transition-transform duration-300 ease-fluid group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      />
     </a>
 
     <button
@@ -59,11 +65,11 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
       <span class="relative block h-4 w-5">
         <span
           data-line="1"
-          class="absolute left-0 top-0 h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-fluid"
+          class="absolute top-0 left-0 h-0.5 w-full origin-center rounded-full bg-current transition-transform duration-300 ease-fluid"
         ></span>
         <span
           data-line="2"
-          class="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 rounded-full bg-current transition-opacity duration-200"
+          class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-full transition-opacity duration-200"
         ></span>
         <span
           data-line="3"
@@ -82,6 +88,8 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
     class="flex h-full flex-col items-center justify-center gap-2 px-8"
     aria-label="Principal móvil"
   >
+    <p class="mb-6 text-xs font-semibold tracking-widest text-acento uppercase">Menú</p>
+
     <ul class="flex flex-col items-center gap-3">
       {menuItems.map(({ name, url }, index) => (
         <li class="motion-menu-item opacity-0" style={`transition-delay:${index * 60}ms`}>
@@ -99,10 +107,11 @@ const ctaUrl = `${whatsapp.url}?text=${encodeURIComponent("Hola Marcos, quiero u
       href={ctaUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="motion-menu-item mt-6 inline-flex rounded-full bg-acento px-6 py-3 text-base font-semibold text-white opacity-0"
+      class="motion-menu-item mt-6 inline-flex items-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white opacity-0"
       style={`transition-delay:${menuItems.length * 60}ms`}
     >
       Pedir presupuesto
+      <Icon name="ph:arrow-up-right" class="size-4" />
     </a>
   </nav>
 </div>

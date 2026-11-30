@@ -16,7 +16,7 @@ import path from "node:path";
  */
 
 const dataModule = await import("../src/data/cv.ts");
-const data = dataModule.default;
+const proyectosPublicos = dataModule.proyectosPublicos;
 
 const OUT_DIR = path.resolve(process.cwd(), "public/Images/paginas");
 const VIEWPORT = { width: 1200, height: 675 };
@@ -30,7 +30,7 @@ const UA =
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
 const only = onlyArg ? onlyArg.split("=")[1] : null;
 
-const proyectos = only ? data.proyectos.filter((p) => p.imagen === only) : data.proyectos;
+const proyectos = only ? proyectosPublicos.filter((p) => p.imagen === only) : proyectosPublicos;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -1,0 +1,31 @@
+---
+import { instalablesPublicos } from "../../data/cv";
+import SectionHeading from "../ui/SectionHeading.astro";
+import SectionLabel from "../ui/SectionLabel.astro";
+import InstallableCard from "../ui/installableCard.astro";
+---
+
+<section id="apps" class="relative scroll-mt-28">
+  <SectionHeading
+    index="04"
+    eyebrow="Apps de escritorio"
+    title="Sistemas que se instalan localmente"
+    description="Aplicaciones de escritorio con instaladores publicados para Windows y Linux."
+  />
+
+  <div class="relative mt-12">
+    <SectionLabel text="Instalables" />
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {instalablesPublicos.map((instalable, index) => (
+        <div data-reveal data-reveal-delay={index * 100}>
+          <InstallableCard instalable={instalable} />
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-6 text-sm text-claro/50">
+      Instaladores publicados en GitHub Releases. Cada app indica sus plataformas.
+    </p>
+  </div>
+</section>

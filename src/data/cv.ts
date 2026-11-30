@@ -1,7 +1,8 @@
 import type {
-  Habilidad,
+  Lenguaje,
   TimelineItem,
   Proyecto,
+  Instalable,
   SocialLink,
   Servicio,
   ProcesoStep,
@@ -12,9 +13,10 @@ import type {
 interface PortfolioData {
   sobreMi: string[];
   sobreMiCorto: string;
-  habilidades: Habilidad[];
+  lenguajes: Lenguaje[];
   experiencias: TimelineItem[];
   proyectos: Proyecto[];
+  instalables: Instalable[];
   socialLinks: SocialLink[];
   servicios: Servicio[];
   proceso: ProcesoStep[];
@@ -30,15 +32,16 @@ const data: PortfolioData = {
   ],
   sobreMiCorto:
     "Soy desarrollador web full stack. Empecé de forma autodidacta y hoy construyo aplicaciones completas, con foco en resolver problemas reales y cuidar la calidad en cada entrega.",
-  habilidades: [
-    { nombre: "Astro", icon: "Astro" },
-    { nombre: "Node.js", icon: "Node" },
-    { nombre: "React", icon: "React" },
-    { nombre: "TailwindCSS", icon: "TailwindCSS" },
-    { nombre: "TypeScript", icon: "TypeScript" },
-    { nombre: "JavaScript", icon: "JavaScript" },
-    { nombre: "Python", icon: "Python" },
-    { nombre: "IA", icon: "IA" },
+  // Lenguajes detectados en los repositorios públicos de GitHub (30/11/2026).
+  // `repos` cuenta los repos donde el lenguaje representa al menos el 5% del código.
+  lenguajes: [
+    { nombre: "TypeScript", icon: "TypeScript", repos: 8 },
+    { nombre: "Python", icon: "Python", repos: 6 },
+    { nombre: "Astro", icon: "Astro", repos: 6 },
+    { nombre: "CSS", icon: "CSS", repos: 5 },
+    { nombre: "JavaScript", icon: "JavaScript", repos: 4 },
+    { nombre: "HTML", icon: "HTML", repos: 3 },
+    { nombre: "Rust", icon: "Rust", repos: 1 },
   ],
   experiencias: [
     {
@@ -107,13 +110,59 @@ const data: PortfolioData = {
       tecnologias: ["Astro", "TailwindCSS"],
     },
     {
-      nombre: "MadMind",
-      descripcion: "Aplicación web para ayudar a personas con depresión y ansiedad.",
+      nombre: "EduGestionAR",
+      descripcion: "Sistema de gestión escolar para DigitalMente.",
       descripcionLarga:
-        "Plataforma de apoyo para la salud mental desarrollada con React, TypeScript y TailwindCSS, creada con el objetivo de brindar herramientas accesibles y gratuitas a personas que enfrentan depresión y ansiedad. Ofrece un diario personal privado con protección por PIN, ejercicios de respiración guiada con animaciones y temporizador integrado, y un sistema de seguimiento del estado de ánimo que genera gráficos semanales y mensuales para visualizar patrones emocionales. Incluye una biblioteca de recursos con artículos informativos, técnicas de relajación y una sección de emergencia con contactos de ayuda profesional. Todo el contenido está diseñado con un enfoque empático y colores suaves que transmiten calma, manteniendo la privacidad del usuario como prioridad absoluta al almacenar los datos únicamente en el navegador.",
-      imagen: "madmind",
-      enlace: "https://madmind.vercel.app",
-      tecnologias: ["React", "TailwindCSS", "TypeScript"],
+        "Sitio de producto de EduGestionAR, el sistema de gestión escolar desarrollado por DigitalMente. Presenta los módulos de alumnos, cursos, asistencia, calificaciones y comunicación, con capturas reales, documentación, requisitos y una demo descargable. La web está pensada para que una institución entienda el alcance del sistema y pueda evaluarlo sin fricción.",
+      imagen: "edugestionar",
+      enlace: "https://digitalmente-edugestionar.vercel.app",
+      tecnologias: ["Astro", "React", "TailwindCSS", "TypeScript"],
+      publico: true,
+    },
+    {
+      nombre: "Nivel Superior El Nacional",
+      descripcion: "Sitio institucional de la Escuela Superior El Nacional.",
+      descripcionLarga:
+        "Sitio institucional de la Escuela Superior El Nacional con las carreras, la inscripción y la difusión de un taller de introducción a la programación. Incluye la muestra «Astrónomos por un día», un catálogo de videojuegos educativos creados por estudiantes y su reproducción en el navegador con Pyodide y WebAssembly. El contenido se administra desde módulos de datos y la navegación conserva los enlaces históricos.",
+      imagen: "nivelsuperior",
+      enlace: "https://nivelsuperiorelnacional.vercel.app",
+      tecnologias: ["Astro", "React", "TailwindCSS", "TypeScript"],
+      publico: true,
+    },
+  ],
+  instalables: [
+    {
+      nombre: "Negocios Inmobiliarios",
+      descripcion: "Sistema de gestión inmobiliaria para Windows, con actualizaciones firmadas.",
+      imagen: "negocios-inmobiliarios",
+      enlace: "https://github.com/marcoszinga94/gestion-inmobiliaria-releases/releases/latest",
+      version: "v0.3.1",
+      plataformas: ["Windows"],
+      peso: "3,4 MB",
+      publico: true,
+    },
+    {
+      nombre: "DictaVoz",
+      descripcion:
+        "Dictado por voz con modelos locales de Whisper. Atajo global y funcionamiento sin conexión.",
+      imagen: "dictavoz",
+      enlace: "https://github.com/marcoszinga94/mz-dictavoz/releases/latest",
+      version: "v0.1.7",
+      plataformas: ["Windows", "Linux"],
+      peso: "24 MB",
+      tecnologias: ["Python"],
+      publico: true,
+    },
+    {
+      nombre: "Auto-clicker",
+      descripcion: "Automatización de clics con interfaz nativa. Build en Rust y variante GTK4.",
+      imagen: "auto-clicker",
+      enlace: "https://github.com/marcoszinga94/mz-auto-clicker/releases/latest",
+      version: "v0.1.2",
+      plataformas: ["Windows", "Linux"],
+      peso: "11,2 MB",
+      tecnologias: ["Rust", "Python"],
+      publico: true,
     },
   ],
   socialLinks: [
@@ -182,7 +231,7 @@ const data: PortfolioData = {
     },
   ],
   metricas: [
-    { valor: "6", etiqueta: "Proyectos en producción" },
+    { valor: "7", etiqueta: "Proyectos web en producción" },
     { valor: "24 h", etiqueta: "Respuesta a tu consulta" },
     { valor: "2 a 8", etiqueta: "Semanas según el proyecto" },
   ],
@@ -229,5 +278,13 @@ const data: PortfolioData = {
     },
   ],
 };
+
+/** Proyectos públicos: son los únicos que se muestran en la landing. */
+export const proyectosPublicos = data.proyectos.filter((proyecto) => proyecto.publico !== false);
+
+/** Apps de escritorio públicas con instaladores. */
+export const instalablesPublicos = data.instalables.filter(
+  (instalable) => instalable.publico !== false,
+);
 
 export default data;

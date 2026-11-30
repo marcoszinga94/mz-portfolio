@@ -6,26 +6,41 @@ import SectionLabel from "../ui/SectionLabel.astro";
 
 <section id="proceso" class="relative scroll-mt-28">
   <SectionHeading
+    index="06"
+    eyebrow="Proceso"
     title="Cómo trabajo"
     description="Un proceso simple y transparente, de la idea al lanzamiento."
   />
 
   <div class="relative mt-12">
     <SectionLabel text="Proceso" />
+
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {data.proceso.map((step, index) => (
-        <article
-          data-reveal
-          data-reveal-delay={index * 100}
-          class="rounded-2xl border border-borde bg-superficie p-6"
-        >
-          <span class="grid size-10 place-items-center rounded-full border border-borde text-sm font-bold text-acento">
-            {step.paso}
-          </span>
-          <h3 class="mt-5 text-lg font-bold sm:min-h-[3.5rem]">{step.titulo}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-claro/70">{step.descripcion}</p>
-        </article>
-      ))}
+      {data.proceso.map((step, index) => {
+        const numero = String(step.paso).padStart(2, "0");
+        return (
+          <article
+            data-reveal
+            data-reveal-delay={index * 100}
+            class="group relative overflow-hidden rounded-2xl border border-borde bg-superficie/60 p-6 transition-colors duration-500 ease-fluid hover:border-acento/40"
+          >
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-6 right-2 text-7xl font-bold tracking-tight text-claro/[0.04] transition-colors duration-500 ease-fluid group-hover:text-acento/10"
+            >
+              {numero}
+            </span>
+
+            <span class="relative inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-acento uppercase">
+              <span class="size-1.5 rounded-full bg-acento"></span>
+              Paso {numero}
+            </span>
+
+            <h3 class="relative mt-8 text-lg font-bold sm:min-h-14">{step.titulo}</h3>
+            <p class="relative mt-2 text-sm leading-relaxed text-claro/70">{step.descripcion}</p>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>

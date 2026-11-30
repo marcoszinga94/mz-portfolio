@@ -10,16 +10,24 @@ export const prerender = true;
   description="La página que buscás no existe. Volvé al inicio para ver mis servicios y proyectos de desarrollo web."
 >
   <section class="flex min-h-[70vh] flex-col items-center justify-center text-center">
-    <p class="text-sm font-semibold tracking-widest text-acento">Error 404</p>
-    <h1 class="mt-4 text-6xl font-extrabold sm:text-8xl">Página no encontrada</h1>
-    <p class="mt-4 max-w-md text-lg text-claro/70">
+    <p class="flex items-center gap-3 text-xs font-semibold tracking-widest text-acento uppercase">
+      <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>
+      Error 404
+      <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>
+    </p>
+
+    <h1 class="mt-6 max-w-[680px] text-6xl font-extrabold tracking-tight sm:text-8xl">
+      Página no encontrada
+    </h1>
+
+    <p class="mt-6 max-w-md text-lg leading-relaxed text-claro/70">
       La dirección que abriste no existe o se movió. Puedo ayudarte a volver al camino.
     </p>
 
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
       <a
         href="/"
-        class="inline-flex items-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white transition-transform duration-300 ease-fluid hover:scale-[1.03] active:scale-[0.98]"
+        class="inline-flex items-center gap-2 rounded-full bg-acento px-6 py-3 text-base font-semibold text-white ring-1 ring-white/10 transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:bg-medio active:translate-y-0"
       >
         Volver al inicio
       </a>

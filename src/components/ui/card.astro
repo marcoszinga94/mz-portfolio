@@ -8,19 +8,21 @@ interface Props {
   featured?: boolean;
   /** Variante ancha: ocupa 2 columnas, con imagen más alta y recorte desde arriba */
   wide?: boolean;
+  /** Número de orden que se muestra sobre la imagen */
+  index?: string;
 }
 
-const { proyecto, featured = false, wide = false } = Astro.props;
+const { proyecto, featured = false, wide = false, index } = Astro.props;
 
-const articleClass = `flex h-full overflow-hidden rounded-2xl border border-borde bg-superficie transition-colors duration-500 ease-fluid hover:border-acento/50 ${
-  featured ? "flex-col lg:flex-row" : "flex-col"
+const articleClass = `relative flex h-full flex-col overflow-hidden rounded-2xl border border-borde bg-superficie/70 transition-all duration-500 ease-fluid group-hover:-translate-y-1 group-hover:border-acento/40 ${
+  featured ? "lg:flex-row" : ""
 }`;
 
 const mediaClass = featured
-  ? "relative h-56 overflow-hidden lg:h-auto lg:w-1/2"
+  ? "relative aspect-[16/10] overflow-hidden border-b border-borde lg:aspect-auto lg:w-1/2 lg:border-r lg:border-b-0"
   : wide
-    ? "relative h-48 overflow-hidden lg:h-64"
-    : "relative h-48 overflow-hidden";
+    ? "relative aspect-[16/10] overflow-hidden border-b border-borde lg:aspect-[21/9]"
+    : "relative aspect-[16/10] overflow-hidden border-b border-borde";
 
 const bodyClass = featured
   ? "flex flex-1 flex-col p-6 lg:justify-center lg:p-10"
@@ -43,28 +45,34 @@ const bodyClass = featured
         height={400}
         loading="lazy"
         decoding="async"
-        class={`h-full w-full object-cover transition-transform duration-700 ease-fluid group-hover:scale-105 ${
+        class={`h-full w-full object-cover transition-transform duration-700 ease-fluid group-hover:scale-[1.03] ${
           wide ? "object-top" : "object-center"
         }`}
       />
+
+      {index && (
+        <span class="absolute top-4 left-4 rounded-full border border-borde bg-fondo/70 px-3 py-1 text-xs font-semibold tracking-widest text-claro/70 backdrop-blur">
+          {index}
+        </span>
+      )}
     </div>
 
     <div class={bodyClass}>
-      <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start justify-between gap-4">
         <h3 class={featured ? "text-2xl font-bold lg:text-3xl" : "text-xl font-bold"}>
           {proyecto.nombre}
         </h3>
-        <Icon
-          name="ph:arrow-up-right"
-          class="mt-1 size-5 shrink-0 text-claro/40 transition-colors duration-300 ease-fluid group-hover:text-acento"
-        />
+
+        <span class="grid size-9 shrink-0 place-items-center rounded-full border border-borde text-claro/50 transition-colors duration-500 ease-fluid group-hover:border-acento group-hover:bg-acento group-hover:text-white">
+          <Icon name="ph:arrow-up-right" class="size-4" />
+        </span>
       </div>
 
       <p
         class={
           featured
-            ? "mt-3 line-clamp-4 text-base leading-relaxed text-claro/70"
-            : "mt-2 text-sm leading-relaxed text-claro/70"
+            ? "mt-4 line-clamp-4 text-base leading-relaxed text-claro/70"
+            : "mt-3 text-sm leading-relaxed text-claro/70"
         }
       >
         {featured ? (proyecto.descripcionLarga ?? proyecto.descripcion) : proyecto.descripcion}
@@ -80,7 +88,7 @@ const bodyClass = featured
               width={24}
               height={24}
               loading="lazy"
-              class="size-6 transition-transform duration-300 ease-fluid group-hover:scale-110"
+              class="size-5 opacity-80 transition-transform duration-300 ease-fluid group-hover:scale-110"
             />
           ))}
         </div>

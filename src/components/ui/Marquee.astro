@@ -1,0 +1,22 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="marquee relative overflow-hidden border-y border-borde py-4" aria-hidden="true">
+  <div class="marquee-track flex w-max">
+    {[0, 1].map(() => (
+      <div class="flex shrink-0 items-center gap-8 pr-8">
+        {items.map((item) => (
+          <span class="flex items-center gap-3 text-xs font-semibold tracking-widest text-claro/40 uppercase">
+            <span class="size-1 rounded-full bg-acento/70"></span>
+            {item}
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,12 +1,20 @@
 ---
 import { Icon } from "astro-icon/components";
-import data from "../../data/cv";
+import data, { proyectosPublicos } from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
 import SectionLabel from "../ui/SectionLabel.astro";
+
+const metricas = data.metricas.map((metrica) =>
+  metrica.etiqueta === "Proyectos web en producción"
+    ? { ...metrica, valor: `+${proyectosPublicos.length}` }
+    : metrica,
+);
 ---
 
 <section id="resultados" class="relative scroll-mt-28">
   <SectionHeading
+    index="05"
+    eyebrow="Resultados"
     title="Trabajo entregado, no promesas"
     description="Proyectos reales que ya están resolviendo problemas todos los días."
   />
@@ -14,46 +22,55 @@ import SectionLabel from "../ui/SectionLabel.astro";
   <div class="relative mt-12">
     <SectionLabel text="Resultados" />
 
-    <div class="grid gap-6 sm:grid-cols-3">
-      {data.metricas.map((metrica, index) => (
-        <div
-          data-reveal
-          data-reveal-delay={index * 100}
-          class="rounded-2xl border border-borde bg-superficie p-8 text-center"
-        >
-          <p class="text-4xl font-extrabold text-acento">{metrica.valor}</p>
-          <p class="mt-2 text-sm text-claro/70">{metrica.etiqueta}</p>
+    <div class="grid divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      {metricas.map((metrica, index) => (
+        <div data-reveal data-reveal-delay={index * 100} class="p-8">
+          <p class="text-5xl font-bold tracking-tight text-claro tabular-nums sm:text-6xl">
+            {metrica.valor}
+          </p>
+          <p class="mt-4 text-xs font-semibold tracking-widest text-claro/50 uppercase">
+            {metrica.etiqueta}
+          </p>
         </div>
       ))}
     </div>
 
-    <div data-reveal class="mt-6 rounded-2xl border border-borde bg-superficie p-8">
-      <p class="text-sm font-semibold tracking-widest text-acento">Proyectos en marcha</p>
-      <div class="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-        {data.proyectos.map((proyecto) => (
-          <a
-            href={proyecto.enlace}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-lg font-bold text-claro/60 transition-colors duration-300 ease-fluid hover:text-claro"
-          >
-            {proyecto.nombre}
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <div
-      data-reveal
-      class="mt-6 flex items-start gap-4 rounded-2xl border border-borde bg-superficie p-6"
-    >
-      <Icon name="ph:shield-check" class="size-6 shrink-0 text-acento" />
-      <div>
-        <p class="font-semibold">Sin riesgo para vos</p>
-        <p class="mt-1 text-sm leading-relaxed text-claro/70">
-          La primera consulta es sin costo y sin compromiso. Recibís un presupuesto cerrado antes de
-          empezar, con alcance y plazos claros.
+    <div class="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div data-reveal class="rounded-2xl border border-borde bg-superficie/60 p-8">
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">
+          Proyectos en marcha
         </p>
+
+        <div class="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+          {proyectosPublicos.map((proyecto) => (
+            <a
+              href={proyecto.enlace}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-4 border-b border-borde/60 py-3 text-base font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
+            >
+              {proyecto.nombre}
+              <Icon
+                name="ph:arrow-up-right"
+                class="size-4 shrink-0 text-claro/30 transition-all duration-300 ease-fluid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acento"
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div
+        data-reveal
+        class="flex flex-col justify-between gap-8 rounded-2xl border border-borde bg-superficie/60 p-8"
+      >
+        <Icon name="ph:shield-check" class="size-8 text-acento" />
+        <div>
+          <p class="text-lg font-bold">Sin riesgo para vos</p>
+          <p class="mt-2 text-sm leading-relaxed text-claro/70">
+            La primera consulta es sin costo y sin compromiso. Recibís un presupuesto cerrado antes
+            de empezar, con alcance y plazos claros.
+          </p>
+        </div>
       </div>
     </div>
   </div>

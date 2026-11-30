@@ -3,31 +3,35 @@ import Card from "../ui/card.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import SectionLabel from "../ui/SectionLabel.astro";
 import WhatsAppButton from "../ui/WhatsAppButton.astro";
-import data from "../../data/cv";
+import { proyectosPublicos } from "../../data/cv";
 
-const [destacado, ...resto] = data.proyectos;
+const [destacado, ...resto] = proyectosPublicos;
 
-// Un proyecto "ancho" que ocupa 2 columnas en desktop. Lo ubicamos al inicio de
-// la segunda fila para que la grilla de 3 columnas cierre sin dejar huecos.
+// Un proyecto "ancho" que ocupa 2 columnas en desktop. Solo se usa cuando
+// mejora el cierre de la grilla de 3 columnas (evita dejar una tarjeta sola).
 const ancho = "TurnoMaster";
 const anchoIdx = resto.findIndex((proyecto) => proyecto.nombre === ancho);
-if (anchoIdx !== -1 && resto.length >= 4) {
+let usarAncho = false;
+if (anchoIdx !== -1 && resto.length % 3 !== 0) {
   const [proyectoAncho] = resto.splice(anchoIdx, 1);
   resto.splice(3, 0, proyectoAncho);
+  usarAncho = true;
 }
 ---
 
 <section id="proyectos" class="relative scroll-mt-28">
   <SectionHeading
+    index="03"
+    eyebrow="Proyectos"
     title="Sistemas y webs que ya están funcionando"
-    description="Una selección de trabajos reales en clínicas, gimnasios, agro y gestión."
+    description="Una selección de trabajos reales en clínicas, gimnasios, agro, educación, gestión y productos propios."
   />
 
   <div class="relative mt-12">
     <SectionLabel text="Proyectos" />
 
     <div data-reveal class="mb-6">
-      <Card proyecto={destacado} featured />
+      <Card proyecto={destacado} featured index="01" />
     </div>
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -35,19 +39,28 @@ if (anchoIdx !== -1 && resto.length >= 4) {
         <div
           data-reveal
           data-reveal-delay={(index % 3) * 100}
-          class={proyecto.nombre === ancho ? "lg:col-span-2" : undefined}
+          class={usarAncho && proyecto.nombre === ancho ? "lg:col-span-2" : undefined}
         >
-          <Card proyecto={proyecto} wide={proyecto.nombre === ancho} />
+          <Card
+            proyecto={proyecto}
+            wide={usarAncho && proyecto.nombre === ancho}
+            index={String(index + 2).padStart(2, "0")}
+          />
         </div>
       ))}
     </div>
 
     <div
       data-reveal
-      class="mt-12 flex flex-col items-center gap-5 rounded-2xl border border-borde bg-superficie p-8 text-center"
+      class="mt-12 flex flex-col items-start gap-6 rounded-2xl border border-borde bg-superficie/60 p-8 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p class="text-lg font-semibold">¿Querés una web o un sistema así para tu negocio?</p>
-      <WhatsAppButton label="Pedir presupuesto" />
+      <div>
+        <p class="text-xs font-semibold tracking-widest text-acento uppercase">Siguiente paso</p>
+        <p class="mt-3 max-w-lg text-xl font-bold sm:text-2xl">
+          ¿Querés una web o un sistema así para tu negocio?
+        </p>
+      </div>
+      <WhatsAppButton label="Pedir presupuesto" className="shrink-0" />
     </div>
   </div>
 </section>

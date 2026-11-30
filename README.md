@@ -12,8 +12,10 @@
 ## Características
 
 - **Landing de una página:** hero, servicios, proyectos, proceso, métricas, sobre mí, experiencia, FAQ y contacto.
-- **Contenido centralizado:** textos, proyectos, habilidades y servicios viven en `src/data/cv.ts`.
-- **Proyectos enlazados:** tarjetas con descripción, stack y captura de cada sitio publicado.
+- **Contenido centralizado:** textos, proyectos, apps, lenguajes y servicios viven en `src/data/cv.ts`.
+- **Proyectos públicos:** solo se muestran los marcados como públicos con URL funcional; cada tarjeta incluye descripción, stack y captura.
+- **Apps instalables:** sección con instaladores de escritorio publicados en GitHub Releases.
+- **Stack real:** los lenguajes salen del desglose de los repositorios públicos de GitHub.
 - **SEO técnico:** título y descripción por página, canonical, Open Graph, JSON-LD (WebSite, Organization, Person), sitemap y `robots.txt`.
 - **Landings locales:** `/desarrollo-web-cordoba` y `/desarrollo-web-la-carlota`, con FAQPage y BreadcrumbList.
 - **Contacto directo:** CTA a WhatsApp, correo y descarga del CV en PDF.
@@ -24,14 +26,14 @@
 
 ## Stack
 
-| Capa | Tecnología |
-| --- | --- |
-| Framework | Astro 7 con adapter de Vercel y sitemap |
-| UI y estilos | Tailwind CSS 4 vía `@tailwindcss/vite` |
-| Lenguaje | TypeScript en modo strict |
-| Iconos y tipografía | `astro-icon` con Phosphor y Manrope Variable |
-| Utilidades | `pdfkit` para el CV y Chromium headless para capturas |
-| Deploy | Vercel con Analytics |
+| Capa                | Tecnología                                            |
+| ------------------- | ----------------------------------------------------- |
+| Framework           | Astro 7 con adapter de Vercel y sitemap               |
+| UI y estilos        | Tailwind CSS 4 vía `@tailwindcss/vite`                |
+| Lenguaje            | TypeScript en modo strict                             |
+| Iconos y tipografía | `astro-icon` con Phosphor y Manrope Variable          |
+| Utilidades          | `pdfkit` para el CV y Chromium headless para capturas |
+| Deploy              | Vercel con Analytics                                  |
 
 ## Estructura del proyecto
 
@@ -68,19 +70,19 @@ Astro sirve el sitio en `http://localhost:4321` por defecto.
 
 ## Scripts
 
-| Comando | Descripción |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run start` | Alias de `dev` |
-| `npm run build` | `astro check` y build de producción |
-| `npm run preview` | Sirve el build generado |
-| `npm run astro` | Acceso directo al CLI de Astro |
-| `npm run lint` | ESLint sobre todo el proyecto |
-| `npm run format` | Prettier con plugin de Astro |
-| `npm run format:check` | Verifica el formato sin escribir |
-| `npm run generate-cv` | Genera el PDF del CV desde `cv.ts` |
-| `npm run generate-shots` | Regenera las capturas de los proyectos |
-| `npm run generate-google-images` | Genera imágenes de marca para Google |
+| Comando                          | Descripción                            |
+| -------------------------------- | -------------------------------------- |
+| `npm run dev`                    | Servidor de desarrollo                 |
+| `npm run start`                  | Alias de `dev`                         |
+| `npm run build`                  | `astro check` y build de producción    |
+| `npm run preview`                | Sirve el build generado                |
+| `npm run astro`                  | Acceso directo al CLI de Astro         |
+| `npm run lint`                   | ESLint sobre todo el proyecto          |
+| `npm run format`                 | Prettier con plugin de Astro           |
+| `npm run format:check`           | Verifica el formato sin escribir       |
+| `npm run generate-cv`            | Genera el PDF del CV desde `cv.ts`     |
+| `npm run generate-shots`         | Regenera las capturas de los proyectos |
+| `npm run generate-google-images` | Genera imágenes de marca para Google   |
 
 ## Despliegue
 

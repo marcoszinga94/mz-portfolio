@@ -11,11 +11,28 @@ export interface Proyecto {
   imagen: string;
   enlace: string;
   tecnologias?: string[];
+  /** Si es false, el proyecto no se muestra en la landing. */
+  publico?: boolean;
 }
 
-export interface Habilidad {
+export interface Lenguaje {
   nombre: string;
   icon: string;
+  /** Cantidad de repositorios públicos donde aparece. */
+  repos: number;
+}
+
+export interface Instalable {
+  nombre: string;
+  descripcion: string;
+  imagen: string;
+  enlace: string;
+  version: string;
+  plataformas: string[];
+  peso: string;
+  tecnologias?: string[];
+  /** Si es false, la app no se muestra en la landing. */
+  publico?: boolean;
 }
 
 export interface MenuItem {
@@ -50,4 +67,44 @@ export interface FaqItem {
 export interface Metrica {
   valor: string;
   etiqueta: string;
+}
+
+/** Ítem de un slide de tipo "lista" dentro de un carrusel de Instagram */
+export interface CarruselItem {
+  /** Nombre de icono Phosphor sin prefijo (ej: "whatsapp-logo") */
+  icono?: string;
+  titulo: string;
+  texto?: string;
+}
+
+/**
+ * Contenido de cada placa interna del carrusel. La portada y el cierre
+ * se arman con los datos del carrusel; estas variantes cubren el cuerpo.
+ */
+export type CarruselSlide =
+  | {
+      tipo: "punto";
+      /** Nombre de icono Phosphor sin prefijo */
+      icono?: string;
+      titulo: string;
+      texto: string;
+      /** Recuadro destacado al pie de la placa */
+      nota?: string;
+    }
+  | { tipo: "lista"; titulo: string; texto?: string; items: CarruselItem[] }
+  | { tipo: "dato"; valor: string; etiqueta: string; texto?: string }
+  | { tipo: "cierre"; titulo: string; texto: string };
+
+/** Carrusel educativo para Instagram (placas de 1080x1350) */
+export interface Carrusel {
+  /** Slug usado como carpeta de salida (ej: "errores-web") */
+  id: string;
+  /** Etiqueta corta que aparece arriba de cada placa */
+  categoria: string;
+  titulo: string;
+  subtitulo: string;
+  slides: CarruselSlide[];
+  /** Texto de la publicación que acompaña al carrusel */
+  caption: string;
+  hashtags: string[];
 }

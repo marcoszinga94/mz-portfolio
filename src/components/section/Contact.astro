@@ -1,47 +1,53 @@
 ---
 import { Icon } from "astro-icon/components";
 import data from "../../data/cv";
-import SectionLabel from "../ui/SectionLabel.astro";
 import WhatsAppButton from "../ui/WhatsAppButton.astro";
 
 const email = data.socialLinks.find((s) => s.name === "Email")!;
 ---
 
 <section id="contacto" class="relative scroll-mt-28">
-  <div class="relative">
-    <SectionLabel text="Contacto" />
-    <div class="rounded-3xl border border-borde bg-superficie px-6 py-14 text-center sm:px-12">
-      <h2 class="mx-auto max-w-[680px] text-3xl font-bold sm:text-4xl">
-        Contame tu idea y te respondo en menos de 24 horas
-      </h2>
-      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-claro/70">
-        Sin costo y sin compromiso. Si preferís, también podés escribirme por correo o descargar mi
-        CV.
-      </p>
+  <div
+    class="relative overflow-hidden rounded-3xl border border-borde bg-superficie px-6 py-16 text-center sm:px-12"
+    data-reveal
+  >
+    <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-widest text-acento uppercase">
+      <span>09</span>
+      <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>
+      <span>Contacto</span>
+    </p>
 
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <WhatsAppButton
-          message="Hola Marcos, tengo un proyecto en mente y quiero pedirte un presupuesto."
-          label="Hablar por WhatsApp"
-        />
+    <h2 class="mx-auto mt-6 max-w-[680px] text-4xl font-bold tracking-tight sm:text-5xl">
+      Contame tu idea y te respondo en menos de 24 horas
+    </h2>
 
-        <a
-          href={`mailto:${email.url}`}
-          class="inline-flex items-center gap-2 rounded-full border border-borde px-6 py-3 text-base font-semibold text-claro transition-colors duration-300 ease-fluid hover:border-acento hover:text-acento"
-        >
-          <Icon name="ph:envelope-simple" class="size-5" />
-          Enviar un correo
-        </a>
-      </div>
+    <p class="mx-auto mt-4 max-w-xl leading-relaxed text-claro/70">
+      Sin costo y sin compromiso. Si preferís, también podés escribirme por correo o descargar mi
+      CV.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
+      <WhatsAppButton
+        message="Hola Marcos, tengo un proyecto en mente y quiero pedirte un presupuesto."
+        label="Hablar por WhatsApp"
+      />
 
       <a
-        href="/CV_Marcos_Zingaretti.pdf"
-        download="CV_Marcos_Zingaretti.pdf"
-        class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-claro/60 transition-colors duration-300 ease-fluid hover:text-claro"
+        href={`mailto:${email.url}`}
+        class="group inline-flex items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
       >
-        <Icon name="ph:download-simple" class="size-4" />
-        Descargar CV
+        <Icon name="ph:envelope-simple" class="size-4" />
+        Enviar un correo
       </a>
     </div>
+
+    <a
+      href="/CV_Marcos_Zingaretti.pdf"
+      download="CV_Marcos_Zingaretti.pdf"
+      class="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-claro/50 transition-colors duration-300 ease-fluid hover:text-claro"
+    >
+      <Icon name="ph:download-simple" class="size-4" />
+      Descargar CV
+    </a>
   </div>
 </section>

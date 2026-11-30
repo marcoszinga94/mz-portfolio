@@ -3,14 +3,17 @@ import { Icon } from "astro-icon/components";
 import WhatsAppButton from "./WhatsAppButton.astro";
 ---
 
-<div class="flex flex-wrap items-center gap-4">
+<div class="flex flex-wrap items-center gap-6">
   <WhatsAppButton label="Pedir presupuesto" />
 
   <a
     href="#proyectos"
-    class="inline-flex items-center gap-2 rounded-full border border-borde px-6 py-3 text-base font-semibold text-claro transition-colors duration-300 ease-fluid hover:border-acento hover:text-acento"
+    class="group inline-flex items-center gap-2 text-sm font-semibold text-claro/70 transition-colors duration-300 ease-fluid hover:text-claro"
   >
     Ver proyectos
-    <Icon name="ph:arrow-right" class="size-5" />
+    <Icon
+      name="ph:arrow-right"
+      class="size-4 transition-transform duration-300 ease-fluid group-hover:translate-x-1"
+    />
   </a>
 </div>

@@ -7,13 +7,16 @@ import data from "../../data/cv";
 
 <section id="trayectoria" class="relative scroll-mt-28">
   <SectionHeading
+    index="08"
+    eyebrow="Trayectoria"
     title="Experiencia y formación"
     description="Un recorrido por mi experiencia profesional y mi formación académica."
   />
 
   <div class="relative mt-12">
     <SectionLabel text="Trayectoria" />
-    <div class="rounded-2xl border border-borde bg-superficie p-6 sm:p-8" data-reveal>
+
+    <div class="rounded-2xl border border-borde bg-superficie/60 p-6 sm:p-8" data-reveal>
       <ol class="space-y-10 border-l border-borde">
         {data.experiencias.map((experiencia) => (
           <Timeline item={experiencia} />

@@ -37,12 +37,19 @@ const knowsAbout = [
   "Software a medida",
   "Páginas web",
   "Sistemas de gestión",
+  "Aplicaciones de escritorio",
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "Rust",
+  "Tauri",
   "Astro",
   "React",
-  "TypeScript",
   "Node.js",
-  "Python",
   "TailwindCSS",
+  "HTML",
+  "CSS",
+  "Supabase",
   "Inteligencia artificial",
 ];
 
@@ -102,6 +109,15 @@ const jsonLd = JSON.stringify({
               name: "Software y sistemas a medida",
               description:
                 "Plataformas y sistemas con panel de administración, usuarios y datos en la nube.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Aplicaciones de escritorio",
+              description:
+                "Apps nativas para Windows y Linux, con instaladores y actualizaciones firmadas.",
             },
           },
           {
@@ -172,6 +188,12 @@ const jsonLd = JSON.stringify({
   <body class="isolate grid min-h-screen grid-rows-[auto_1fr_auto] bg-fondo text-claro">
     <Background />
 
+    <div
+      id="scroll-progress"
+      aria-hidden="true"
+      class="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-acento will-change-transform"
+    ></div>
+
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-acento focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -201,6 +223,29 @@ const jsonLd = JSON.stringify({
 
   <script>
     const headerOffset = 88;
+
+    const progress = document.getElementById("scroll-progress");
+    let progressTick = false;
+
+    const updateProgress = () => {
+      progressTick = false;
+      if (!progress) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      progress.style.transform = `scaleX(${ratio})`;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (progressTick) return;
+        progressTick = true;
+        requestAnimationFrame(updateProgress);
+      },
+      { passive: true },
+    );
+
+    updateProgress();
 
     document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((anchor) => {
       const href = anchor.getAttribute("href");

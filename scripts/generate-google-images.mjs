@@ -298,25 +298,30 @@ templates.push({
   out: path.join(ROOT, "public/Images/og-image.jpg"),
   html: html(
     `<div class="canvas" style="width:1200px;height:630px">
-      <div class="aurora" style="width:640px;height:640px;background:#ff3b3b;left:-240px;top:-280px;opacity:.22"></div>
-      <div class="aurora" style="width:520px;height:520px;background:#ff7676;right:-200px;bottom:-240px;opacity:.14"></div>
       <div class="og">
         <div class="og-left">
           <div class="eyebrow"><span class="dot"></span> La Carlota · Córdoba · Argentina</div>
           <h1>Webs y sistemas a medida que convierten visitas en clientes</h1>
           <p>Desarrollo web y software a medida para negocios.</p>
+          <div class="stack">${data.lenguajes.map((lenguaje) => lenguaje.nombre).join(" · ")}</div>
           <div class="brandline"><strong>Marcos F. Zingaretti</strong><span>Desarrollador web full stack</span></div>
         </div>
         <div class="og-photo"><img src="data:image/webp;base64,${selfieB64}" alt="" /></div>
       </div>
     </div>`,
     `
-      .og { position:absolute; inset:0; padding:64px 72px; display:flex; align-items:center; gap:44px; }
-      .og-left { flex:1; display:flex; flex-direction:column; gap:20px; }
+      .canvas {
+        background-color:#000;
+        background-image:radial-gradient(rgba(237,237,237,0.09) 1px, transparent 1px);
+        background-size:28px 28px;
+      }
+      .og { position:absolute; inset:0; padding:56px 72px; display:flex; align-items:center; gap:44px; }
+      .og-left { flex:1; display:flex; flex-direction:column; gap:18px; border-left:2px solid #ff3b3b; padding-left:28px; }
       .og-left h1 { font-size:46px; font-weight:800; line-height:1.07; letter-spacing:-0.03em;
         background:linear-gradient(90deg,#ffffff,#9b9b9b); -webkit-background-clip:text; background-clip:text; color:transparent; }
-      .og-left p { font-size:22px; color:rgba(237,237,237,0.68); }
-      .brandline { display:flex; flex-direction:column; margin-top:6px; }
+      .og-left p { font-size:21px; color:rgba(237,237,237,0.68); }
+      .stack { font-size:15px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(237,237,237,0.45); }
+      .brandline { display:flex; flex-direction:column; margin-top:4px; }
       .brandline strong { font-size:22px; font-weight:700; }
       .brandline span { font-size:17px; color:rgba(237,237,237,0.55); }
       .og-photo { width:330px; height:440px; border-radius:28px; overflow:hidden; border:1px solid #313131; flex-shrink:0; }

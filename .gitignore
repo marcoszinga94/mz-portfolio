@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # imagenes de marca para Google (solo locales, no se commitean)
 public/Images/GSC/
+
+# assets de Instagram (solo locales, no se commitean)
+public/Images/Instagram/

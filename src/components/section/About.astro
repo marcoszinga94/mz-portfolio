@@ -1,34 +1,67 @@
 ---
+import { Icon } from "astro-icon/components";
 import data from "../../data/cv";
 ---
 
 <section id="sobre-mi" class="relative scroll-mt-28">
-  <div
-    data-reveal
-    class="grid gap-8 rounded-2xl border border-borde bg-superficie p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center"
-  >
-    <div class="space-y-4">
-      <h2 class="text-xl font-bold">Sobre mí</h2>
-      <p class="text-lg leading-relaxed text-claro/80">{data.sobreMiCorto}</p>
-    </div>
+  <div class="border-t border-borde pt-8" data-reveal>
+    <p class="flex items-center gap-3 text-xs font-semibold tracking-widest text-acento uppercase">
+      <span>02</span>
+      <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>
+      <span>Sobre mí</span>
+    </p>
 
-    <div
-      class="grid grid-cols-3 place-items-center gap-x-4 gap-y-5 sm:grid-cols-4"
-      aria-label="Tecnologías con las que trabajo"
-    >
-      {data.habilidades.map((habilidad) => (
-        <div class="flex flex-col items-center gap-2">
-          <img
-            src={`/Images/stacks/${habilidad.icon}.svg`}
-            alt={`Logo de ${habilidad.nombre}`}
-            width={40}
-            height={40}
-            loading="lazy"
-            class="size-10 object-contain"
-          />
-          <span class="text-xs text-claro/60">{habilidad.nombre}</span>
+    <div class="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+      <div>
+        <p class="max-w-2xl text-2xl leading-snug font-semibold tracking-tight sm:text-3xl">
+          {data.sobreMiCorto}
+        </p>
+      </div>
+
+      <div>
+        <p class="mb-4 text-xs font-semibold tracking-widest text-claro/40 uppercase">
+          Stack en mis repos
+        </p>
+
+        <div
+          class="grid grid-cols-3 gap-0.5 overflow-hidden rounded-2xl border border-borde bg-borde sm:grid-cols-4"
+          aria-label="Tecnologías con las que trabajo"
+        >
+          {data.lenguajes.map((lenguaje) => (
+            <div class="group flex flex-col items-center gap-1 bg-fondo p-3 transition-colors duration-300 ease-fluid hover:bg-superficie sm:p-4">
+              <img
+                src={`/Images/stacks/${lenguaje.icon}.svg`}
+                alt={`Logo de ${lenguaje.nombre}`}
+                width={40}
+                height={40}
+                loading="lazy"
+                class="size-8 object-contain transition-transform duration-300 ease-fluid group-hover:scale-110"
+              />
+              <span class="text-xs text-claro/60">{lenguaje.nombre}</span>
+              <span class="text-xs text-claro/50">
+                {lenguaje.repos} {lenguaje.repos === 1 ? "repo" : "repos"}
+              </span>
+            </div>
+          ))}
+
+          <a
+            href="https://github.com/marcoszinga94"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver mis repositorios en GitHub"
+            class="group flex flex-col items-center gap-1 bg-fondo p-3 transition-colors duration-300 ease-fluid hover:bg-superficie sm:p-4"
+          >
+            <Icon
+              name="ph:github-logo"
+              class="size-8 text-claro/70 transition-colors duration-300 ease-fluid group-hover:text-acento"
+            />
+            <span class="text-xs text-claro/60">GitHub</span>
+            <span class="text-xs text-claro/50">Ver repos</span>
+          </a>
         </div>
-      ))}
+
+        <p class="mt-4 text-xs text-claro/50">Según mis repositorios públicos de GitHub.</p>
+      </div>
     </div>
   </div>
 </section>

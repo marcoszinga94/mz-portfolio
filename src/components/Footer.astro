@@ -11,64 +11,102 @@ const iconByName: Record<string, string> = {
 };
 
 const year = new Date().getFullYear();
+const email = data.socialLinks.find((link) => link.name === "Email")!;
 ---
 
-<footer class="mt-8 border-t border-borde">
-  <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-10 text-center sm:px-8">
-    <div class="flex items-center gap-3">
-      {data.socialLinks.map(({ name, url }) => (
+<footer class="mt-16 border-t border-borde">
+  <div class="mx-auto max-w-7xl px-6 py-16 sm:px-8">
+    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <p class="flex items-center gap-2 text-xs font-semibold tracking-widest text-acento uppercase">
+          <span class="size-1.5 rounded-full bg-acento"></span>
+          Hablemos
+        </p>
+
         <a
-          href={name === "Email" ? `mailto:${url}` : url}
-          target={name === "Email" ? undefined : "_blank"}
-          rel={name === "Email" ? undefined : "noopener noreferrer"}
-          aria-label={name}
-          class="grid size-10 place-items-center rounded-full border border-borde text-claro/60 transition-colors duration-300 ease-fluid hover:border-acento hover:text-acento"
+          href={`mailto:${email.url}`}
+          class="mt-4 block text-2xl font-bold tracking-tight transition-colors duration-300 ease-fluid hover:text-acento sm:text-3xl"
         >
-          <Icon name={iconByName[name]} class="size-5" />
+          {email.url}
         </a>
-      ))}
+
+        <p class="mt-3 max-w-xs text-sm leading-relaxed text-claro/60">
+          Desarrollo web y software a medida desde La Carlota, Córdoba, para todo el país.
+        </p>
+      </div>
+
+      <nav aria-label="Zonas de servicio">
+        <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Zonas</p>
+        <ul class="mt-4 space-y-2 text-sm text-claro/70">
+          <li>
+            <a
+              href="/desarrollo-web-la-carlota"
+              class="transition-colors duration-300 ease-fluid hover:text-claro"
+            >
+              Desarrollo web en La Carlota
+            </a>
+          </li>
+          <li>
+            <a
+              href="/desarrollo-web-cordoba"
+              class="transition-colors duration-300 ease-fluid hover:text-claro"
+            >
+              Desarrollo web en Córdoba
+            </a>
+          </li>
+          <li>
+            <a
+              href="/#proyectos"
+              class="transition-colors duration-300 ease-fluid hover:text-claro"
+            >
+              Proyectos
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="text-xs font-semibold tracking-widest text-claro/40 uppercase">Redes</p>
+
+        <div class="mt-4 flex items-center gap-2">
+          {data.socialLinks.map(({ name, url }) => (
+            <a
+              href={name === "Email" ? `mailto:${url}` : url}
+              target={name === "Email" ? undefined : "_blank"}
+              rel={name === "Email" ? undefined : "noopener noreferrer"}
+              aria-label={name}
+              class="grid size-10 place-items-center rounded-full border border-borde text-claro/60 transition-colors duration-300 ease-fluid hover:border-acento hover:text-acento"
+            >
+              <Icon name={iconByName[name]} class="size-5" />
+            </a>
+          ))}
+        </div>
+
+        <nav
+          class="mt-6 flex items-center gap-4 text-sm text-claro/60"
+          aria-label="Enlaces legales"
+        >
+          <button
+            type="button"
+            data-legal="privacy"
+            class="cursor-pointer bg-transparent text-sm text-claro/60 transition-colors duration-300 ease-fluid hover:text-claro"
+          >
+            Privacidad
+          </button>
+          <button
+            type="button"
+            data-legal="terms"
+            class="cursor-pointer bg-transparent text-sm text-claro/60 transition-colors duration-300 ease-fluid hover:text-claro"
+          >
+            Términos
+          </button>
+        </nav>
+      </div>
     </div>
 
-    <nav
-      class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-claro/70"
-      aria-label="Zonas de servicio"
-    >
-      <a
-        href="/desarrollo-web-la-carlota"
-        class="transition-colors duration-300 ease-fluid hover:text-claro"
-      >
-        Desarrollo web en La Carlota
-      </a>
-      <a
-        href="/desarrollo-web-cordoba"
-        class="transition-colors duration-300 ease-fluid hover:text-claro"
-      >
-        Desarrollo web en Córdoba
-      </a>
-    </nav>
-
-    <nav
-      class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-claro/60"
-      aria-label="Enlaces legales"
-    >
-      <button
-        type="button"
-        data-legal="privacy"
-        class="cursor-pointer text-sm text-claro/60 bg-transparent transition-colors duration-300 ease-fluid hover:text-claro"
-      >
-        Privacidad
-      </button>
-      <button
-        type="button"
-        data-legal="terms"
-        class="cursor-pointer text-sm text-claro/60 bg-transparent transition-colors duration-300 ease-fluid hover:text-claro"
-      >
-        Términos
-      </button>
-    </nav>
-
-    <p class="text-sm text-claro/60">
-      © {year} Marcos F. Zingaretti. Desarrollado en La Carlota, Córdoba, Argentina.
-    </p>
+    <div class="mt-16 flex flex-col gap-3 border-t border-borde pt-8 text-sm text-claro/50 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Marcos F. Zingaretti. Todos los derechos reservados.</p>
+      <p>Diseñado y desarrollado en La Carlota, Córdoba, Argentina.</p>
+    </div>
   </div>
 </footer>

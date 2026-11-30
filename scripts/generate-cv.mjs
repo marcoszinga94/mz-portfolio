@@ -8,6 +8,8 @@ const __dirname = path.dirname(__filename);
 
 const dataModule = await import("../src/data/cv.ts");
 const data = dataModule.default;
+const proyectosPublicos = dataModule.proyectosPublicos;
+const instalablesPublicos = dataModule.instalablesPublicos;
 
 const COLORS = {
   accent: "#ff3b3b",
@@ -35,7 +37,8 @@ const doc = new PDFDocument({
     Title: "CV - Marcos F. Zingaretti",
     Author: "Marcos F. Zingaretti",
     Subject: "Curriculum Vitae - Full Stack Web Developer",
-    Keywords: "Web Developer, Full Stack, React, Astro, TypeScript, Node.js",
+    Keywords:
+      "Web Developer, Full Stack, React, Astro, TypeScript, JavaScript, Python, Rust, Node.js",
   },
 });
 
@@ -54,7 +57,7 @@ function addFooter() {
     fy,
     { width: CONTENT_WIDTH, align: "center" },
   );
-  doc.text("Pagina " + pageNum, MARGIN, fy + 11, { width: CONTENT_WIDTH, align: "center" });
+  doc.text("Página " + pageNum, MARGIN, fy + 11, { width: CONTENT_WIDTH, align: "center" });
   doc
     .moveTo(MARGIN, fy - 8)
     .lineTo(PAGE_WIDTH - MARGIN, fy - 8)
@@ -89,8 +92,10 @@ function addSectionHeader(text, y) {
   return doc.y + 4;
 }
 
+const FOOTER_RESERVE = 40;
+
 function checkPageBreak(needed) {
-  if (doc.y + needed > doc.page.height - BOTTOM_MARGIN) {
+  if (doc.y + needed > doc.page.height - BOTTOM_MARGIN - FOOTER_RESERVE) {
     doc.addPage();
   }
   return doc.y;
@@ -106,12 +111,11 @@ doc.font("Helvetica").fontSize(13).fillColor(COLORS.medio);
 doc.text("Full Stack Web Developer", MARGIN, 68, { width: CONTENT_WIDTH });
 
 doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.claro);
-const contactItems = ["Cordoba, Argentina", "github.com/marcoszingaretti"];
-let cx = MARGIN;
-contactItems.forEach((item) => {
-  const w = doc.widthOfString(item) + 20;
-  doc.text(item, cx, 95, { continued: true });
-  cx += w;
+doc.text("Córdoba, Argentina  ·  marcoszinga94@gmail.com  ·  +54 9 358 440 6950", MARGIN, 92, {
+  width: CONTENT_WIDTH,
+});
+doc.text("github.com/marcoszinga94  ·  marcoszinga.vercel.app", MARGIN, 105, {
+  width: CONTENT_WIDTH,
 });
 
 doc
@@ -136,9 +140,20 @@ data.sobreMi.forEach((p, i) => {
   });
 });
 
+// ==================== LENGUAJES ====================
+doc.y = checkPageBreak(60);
+doc.y = addSectionHeader("LENGUAJES Y STACK");
+
+doc.font("Helvetica").fontSize(10).fillColor(COLORS.textDark);
+doc.text(data.lenguajes.map((lenguaje) => lenguaje.nombre).join("  ·  "), MARGIN, doc.y, {
+  width: CONTENT_WIDTH,
+  lineGap: 2,
+  paragraphGap: 12,
+});
+
 // ==================== EXPERIENCIA ====================
 doc.y = checkPageBreak(80);
-doc.y = addSectionHeader("EXPERIENCIA");
+doc.y = addSectionHeader("EXPERIENCIA Y FORMACIÓN");
 
 data.experiencias.forEach((exp, i) => {
   doc.y = checkPageBreak(80);
@@ -165,7 +180,7 @@ data.experiencias.forEach((exp, i) => {
 doc.y = checkPageBreak(80);
 doc.y = addSectionHeader("PROYECTOS");
 
-data.proyectos.forEach((proy, i) => {
+proyectosPublicos.forEach((proy, i) => {
   doc.y = checkPageBreak(100);
   if (i > 0) {
     doc
@@ -188,14 +203,6 @@ data.proyectos.forEach((proy, i) => {
   }
   doc.font("Helvetica").fontSize(10).fillColor(COLORS.textDark);
   doc.text(proy.descripcion, MARGIN, doc.y, { width: CONTENT_WIDTH, lineGap: 2, paragraphGap: 4 });
-  if (proy.descripcionLarga) {
-    doc.font("Helvetica").fontSize(9).fillColor(COLORS.textGray);
-    doc.text(proy.descripcionLarga, MARGIN, doc.y, {
-      width: CONTENT_WIDTH,
-      lineGap: 2,
-      paragraphGap: 4,
-    });
-  }
   if (proy.enlace) {
     doc.y += 4;
     doc.font("Helvetica").fontSize(9).fillColor(COLORS.accent);
@@ -208,52 +215,60 @@ data.proyectos.forEach((proy, i) => {
   }
 });
 
-// ==================== EDUCACION ====================
-doc.y = checkPageBreak(80);
-doc.y = addSectionHeader("EDUCACION");
+// ==================== APPS DE ESCRITORIO ====================
+doc.y = checkPageBreak(160);
+doc.y = addSectionHeader("APPS DE ESCRITORIO");
 
-data.experiencias
-  .filter((e) =>
-    /estudio|curso|tecnico|tecnica|programa|bootcamp|formalizaci\xF3n|formalizacion/i.test(
-      e.titulo,
-    ),
-  )
-  .forEach((edu, i) => {
-    doc.y = checkPageBreak(60);
-    if (i > 0) {
-      doc
-        .moveTo(MARGIN, doc.y)
-        .lineTo(PAGE_WIDTH - MARGIN, doc.y)
-        .strokeColor(COLORS.lightGray)
-        .lineWidth(0.5)
-        .stroke();
-      doc.y += 8;
-    }
-    const py = doc.y;
-    doc.font("Helvetica").fontSize(9).fillColor(COLORS.textGray);
-    doc.text(edu.fecha, MARGIN, py);
-    doc.font("Helvetica-Bold").fontSize(11).fillColor(COLORS.textDark);
-    doc.text(edu.titulo, MARGIN + 80, py, { width: CONTENT_WIDTH - 80 });
-    doc.y = py + 16;
-    doc.font("Helvetica").fontSize(10).fillColor(COLORS.textDark);
-    doc.text(edu.descripcion, MARGIN, doc.y, { width: CONTENT_WIDTH, lineGap: 2, paragraphGap: 8 });
+instalablesPublicos.forEach((app, i) => {
+  doc.y = checkPageBreak(70);
+  if (i > 0) {
+    doc
+      .moveTo(MARGIN, doc.y)
+      .lineTo(PAGE_WIDTH - MARGIN, doc.y)
+      .strokeColor(COLORS.lightGray)
+      .lineWidth(0.5)
+      .stroke();
+    doc.y += 8;
+  }
+
+  doc.font("Helvetica-Bold").fontSize(11).fillColor(COLORS.accent);
+  doc.text(app.nombre, MARGIN, doc.y);
+  doc.y += 14;
+
+  doc.font("Helvetica-Oblique").fontSize(9).fillColor(COLORS.textGray);
+  doc.text(`${app.plataformas.join(" / ")} · ${app.version} · ${app.peso}`, MARGIN, doc.y, {
+    width: CONTENT_WIDTH,
   });
+  doc.y += 12;
+
+  doc.font("Helvetica").fontSize(10).fillColor(COLORS.textDark);
+  doc.text(app.descripcion, MARGIN, doc.y, { width: CONTENT_WIDTH, lineGap: 2, paragraphGap: 4 });
+
+  doc.y += 4;
+  doc.font("Helvetica").fontSize(9).fillColor(COLORS.accent);
+  doc.text(app.enlace, MARGIN, doc.y, {
+    width: CONTENT_WIDTH,
+    link: app.enlace,
+    underline: true,
+  });
+  doc.y += 12;
+});
 
 // ==================== IDIOMAS ====================
 doc.y = checkPageBreak(40);
 doc.y = addSectionHeader("IDIOMAS");
 doc.font("Helvetica-Bold").fontSize(10).fillColor(COLORS.textDark);
-doc.text("Espanol - Nativo", MARGIN, doc.y);
+doc.text("Español - Nativo", MARGIN, doc.y);
 doc.y += 16;
-doc.text("Ingles - Tecnico / Profesional (B2-C1)", MARGIN, doc.y);
+doc.text("Inglés - Técnico / Profesional (B2-C1)", MARGIN, doc.y);
 
 const totalPageCount = pageNum;
 
-doc.on("end", () => {
+writeStream.on("finish", () => {
   const stats = fs.statSync(outputPath);
   console.log("OK: CV generado en " + outputPath);
-  console.log("Tamano: " + (stats.size / 1024).toFixed(1) + " KB");
-  console.log("Paginas: " + totalPageCount);
+  console.log("Tamaño: " + (stats.size / 1024).toFixed(1) + " KB");
+  console.log("Páginas: " + totalPageCount);
 });
 
 doc.end();

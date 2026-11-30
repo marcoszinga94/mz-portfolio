@@ -13,7 +13,10 @@
     "format:check": "prettier --check .",
     "generate-cv": "node scripts/generate-cv.mjs",
     "generate-shots": "node scripts/generate-project-shots.mjs",
-    "generate-google-images": "node scripts/generate-google-images.mjs"
+    "generate-google-images": "node scripts/generate-google-images.mjs",
+    "generate-instagram": "node scripts/generate-instagram-assets.mjs",
+    "generate-carousels": "node scripts/generate-instagram-carousels.mjs",
+    "generate-reels": "node scripts/generate-instagram-reels.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",

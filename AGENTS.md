@@ -94,9 +94,10 @@ public/
 Todo el contenido vive en `src/data/cv.ts` (default export) con estas claves:
 
 - `sobreMi`: string[] — párrafos de "Sobre mí"
-- `habilidades`: Habilidad[] — stack con logo
+- `lenguajes`: Lenguaje[] — stack con logo y cantidad de repos
 - `experiencias`: TimelineItem[] — trayectoria
-- `proyectos`: Proyecto[] — tarjetas de proyectos
+- `proyectos`: Proyecto[] — tarjetas de proyectos (`publico: false` los oculta)
+- `instalables`: Instalable[] — apps de escritorio con instaladores (`publico: false` las oculta)
 - `socialLinks`: SocialLink[] — Email / WhatsApp / GitHub
 - `servicios`: Servicio[] — servicios (`icono` es un nombre de icono Phosphor)
 - `proceso`: ProcesoStep[] — pasos de trabajo

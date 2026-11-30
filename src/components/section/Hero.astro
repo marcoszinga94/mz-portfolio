@@ -1,34 +1,60 @@
 ---
+import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import CallToActionButtons from "../ui/CallToActionButtons.astro";
+import Marquee from "../ui/Marquee.astro";
+import data, { proyectosPublicos, instalablesPublicos } from "../../data/cv";
 import selfie from "../../assets/selfie.webp";
+
+const stack = data.lenguajes.map((lenguaje) => lenguaje.nombre);
 ---
 
 <section id="inicio" class="relative scroll-mt-28">
-  <div class="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
-    <div class="flex flex-col items-start gap-6" data-reveal>
-      <p class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70">
-        <span class="size-1.5 rounded-full bg-acento"></span>
-        La Carlota, Córdoba · Desarrollo web y software
-      </p>
+  <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
+    <div class="flex flex-col items-start gap-8">
+      <div class="flex flex-wrap items-center gap-3" data-reveal>
+        <span class="inline-flex items-center gap-2 rounded-full border border-borde bg-superficie/60 px-3 py-1 text-xs font-medium text-claro/70 backdrop-blur">
+          <span class="relative flex size-1.5">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-acento opacity-75"></span>
+            <span class="relative inline-flex size-1.5 rounded-full bg-acento"></span>
+          </span>
+          Disponible para nuevos proyectos
+        </span>
+        <span class="text-xs font-semibold tracking-widest text-claro/40 uppercase">
+          La Carlota · Córdoba
+        </span>
+      </div>
 
-      <h1 class="max-w-[680px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
+      <h1
+        class="max-w-[680px] bg-gradient-to-r from-white to-hero-end bg-clip-text text-4xl leading-none font-extrabold tracking-tight text-transparent sm:text-5xl lg:text-6xl xl:text-7xl"
+        data-reveal
+      >
         Webs y sistemas a medida que convierten visitas en clientes
       </h1>
 
-      <p class="max-w-[680px] text-lg leading-relaxed text-claro/70">
+      <p class="max-w-[680px] text-lg leading-relaxed text-claro/70" data-reveal>
         Diseño y desarrollo webs, sistemas y plataformas para negocios de La Carlota, Córdoba y de
         toda Argentina. Te acompaño de la idea al lanzamiento.
       </p>
 
-      <CallToActionButtons />
+      <div data-reveal data-reveal-delay="120">
+        <CallToActionButtons />
+      </div>
 
-      <p class="text-sm text-claro/60">
-        6 sistemas en producción para clínicas, gimnasios y empresas del agro.
+      <p class="flex items-center gap-2 text-sm text-claro/60" data-reveal data-reveal-delay="200">
+        <Icon name="ph:check-circle" class="size-4 shrink-0 text-acento" />+
+        {proyectosPublicos.length} proyectos web y {instalablesPublicos.length} apps de escritorio
+        en producción.
       </p>
     </div>
 
-    <div class="flex justify-center lg:justify-end" data-reveal data-reveal-delay="150">
+    <div
+      class="relative mx-auto w-full max-w-sm lg:mx-0 lg:ml-auto"
+      data-reveal
+      data-reveal-delay="150"
+    >
+      <div class="absolute -inset-2 rounded-2xl border border-acento/25" aria-hidden="true"></div>
+
       <Image
         alt="Retrato de Marcos F. Zingaretti, desarrollador web"
         src={selfie}
@@ -36,8 +62,21 @@ import selfie from "../../assets/selfie.webp";
         sizes="(min-width: 1024px) 384px, 320px"
         loading="eager"
         fetchpriority="high"
-        class="size-64 rounded-3xl border border-borde object-cover brightness-[0.95] saturate-[0.85] sm:size-80 lg:size-96"
+        class="relative aspect-[4/5] w-full rounded-2xl border border-borde object-cover brightness-[0.95] saturate-[0.85]"
       />
+
+      <div class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/50 px-3 py-2 backdrop-blur-md">
+        <span class="text-xs font-semibold text-white">Marcos Zingaretti</span>
+        <span class="text-xs text-white/60">Full stack</span>
+      </div>
+
+      <span class="absolute top-6 -right-4 hidden text-xs font-semibold tracking-widest text-claro/35 uppercase [writing-mode:vertical-rl] lg:block">
+        Córdoba, Argentina
+      </span>
     </div>
+  </div>
+
+  <div class="mt-16" data-reveal>
+    <Marquee items={stack} />
   </div>
 </section>

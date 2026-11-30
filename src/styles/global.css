@@ -95,8 +95,32 @@
 
 /* Ancho de contenido uniforme para todas las secciones de la landing */
 main > section {
-  max-width: var(--container-5xl);
+  max-width: var(--container-6xl);
   margin-inline: auto;
+}
+
+/* Grano fílmico sutil: aporta textura sin competir con el contenido. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Marquee continuo para la franja de stack del hero. */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 42s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 /* Reveal al entrar en viewport: fade + subida + desenfoque, con easing de muelle.
@@ -153,5 +177,9 @@ html.menu-open [data-floating] {
 
   .tagline-word {
     opacity: 1 !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
   }
 }

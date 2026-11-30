@@ -2,13 +2,35 @@
 interface Props {
   title: string;
   description?: string;
+  index?: string;
+  eyebrow?: string;
   class?: string;
 }
 
-const { title, description, class: className = "" } = Astro.props;
+const { title, description, index, eyebrow, class: className = "" } = Astro.props;
+const hasLabel = Boolean(index || eyebrow);
 ---
 
-<div class={`mx-auto max-w-2xl text-center ${className}`} data-reveal>
-  <h2 class="text-3xl font-bold sm:text-4xl">{title}</h2>
-  {description && <p class="mt-4 leading-relaxed text-claro/70">{description}</p>}
+<div class={`border-t border-borde pt-8 ${className}`} data-reveal>
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+    <div class="max-w-2xl">
+      {hasLabel && (
+        <p class="flex items-center gap-3 text-xs font-semibold tracking-widest text-acento uppercase">
+          {index && <span>{index}</span>}
+          {index && eyebrow && <span class="h-px w-8 bg-acento/50" aria-hidden="true"></span>}
+          {eyebrow && <span>{eyebrow}</span>}
+        </p>
+      )}
+
+      <h2
+        class={`text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl ${hasLabel ? "mt-4" : ""}`}
+      >
+        {title}
+      </h2>
+    </div>
+
+    {description && (
+      <p class="max-w-sm text-base leading-relaxed text-claro/60 md:text-right">{description}</p>
+    )}
+  </div>
 </div>
