@@ -11,20 +11,20 @@ import data from "../../data/cv";
       <span>Sobre mí</span>
     </p>
 
-    <div class="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-start">
-      <div>
+    <div class="mt-8 grid min-w-0 gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+      <div class="min-w-0">
         <p class="max-w-2xl text-2xl leading-snug font-semibold tracking-tight sm:text-3xl">
           {data.sobreMiCorto}
         </p>
       </div>
 
-      <div>
+      <div class="min-w-0">
         <p class="mb-4 text-xs font-semibold tracking-widest text-claro/40 uppercase">
           Stack en mis repos
         </p>
 
         <div
-          class="grid grid-cols-3 gap-0.5 overflow-hidden rounded-2xl border border-borde bg-borde sm:grid-cols-4"
+          class="grid min-w-0 grid-cols-2 gap-0.5 overflow-hidden rounded-2xl border border-borde bg-borde sm:grid-cols-4"
           aria-label="Tecnologías con las que trabajo"
         >
           {data.lenguajes.map((lenguaje) => (
