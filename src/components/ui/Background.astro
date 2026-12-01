@@ -1,5 +1,5 @@
 ---
-// Capa de fondo: grilla de puntos con foco (canvas), grano y tipografía fantasma.
+// Capa de fondo: grilla de puntos con foco (canvas) y grano.
 // Es puramente decorativa y no intercepta eventos.
 ---
 
@@ -7,16 +7,6 @@
   <canvas data-grid-canvas class="absolute inset-0 size-full opacity-70"></canvas>
 
   <div class="grain absolute inset-0 opacity-[0.05]"></div>
-
-  <!-- Tipografía fantasma por sección -->
-  <div data-ghost-layer class="absolute inset-0 grid place-items-center">
-    <span
-      data-ghost
-      class="select-none whitespace-nowrap text-[15vw] font-extrabold tracking-tight text-claro/[0.025] uppercase transition-opacity duration-500 lg:text-[11vw]"
-    >
-      Marcos
-    </span>
-  </div>
 </div>
 
 <script>
@@ -24,43 +14,6 @@
   const isDesktop = window.matchMedia("(min-width: 768px)").matches;
 
   let startCanvas = () => {};
-
-  /* ---------------- Tipografía fantasma por sección ---------------- */
-  const ghost = document.querySelector<HTMLElement>("[data-ghost]");
-  const ghostWords: Record<string, string> = {
-    inicio: "Marcos",
-    servicios: "Servicios",
-    proyectos: "Proyectos",
-    apps: "Apps",
-    proceso: "Proceso",
-    resultados: "Resultados",
-    "sobre-mi": "Sobre mí",
-    trayectoria: "Trayectoria",
-    preguntas: "Preguntas",
-    contacto: "Contacto",
-  };
-
-  if (ghost) {
-    const ghostObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const word = ghostWords[(entry.target as HTMLElement).id];
-          if (!word || ghost.textContent === word) continue;
-          ghost.style.opacity = "0";
-          window.setTimeout(() => {
-            ghost.textContent = word;
-            ghost.style.opacity = "1";
-          }, 220);
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-
-    document.querySelectorAll("main section[id]").forEach((section) => {
-      if (ghostWords[(section as HTMLElement).id]) ghostObserver.observe(section);
-    });
-  }
 
   /* ---------------- Grilla con foco (canvas) ---------------- */
   const canvas = document.querySelector<HTMLCanvasElement>("[data-grid-canvas]");

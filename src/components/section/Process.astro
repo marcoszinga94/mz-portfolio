@@ -1,7 +1,6 @@
 ---
 import data from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SectionLabel from "../ui/SectionLabel.astro";
 ---
 
 <section id="proceso" class="relative scroll-mt-28">
@@ -13,8 +12,6 @@ import SectionLabel from "../ui/SectionLabel.astro";
   />
 
   <div class="relative mt-12">
-    <SectionLabel text="Proceso" />
-
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {data.proceso.map((step, index) => {
         const numero = String(step.paso).padStart(2, "0");

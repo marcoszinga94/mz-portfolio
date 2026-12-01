@@ -1,7 +1,6 @@
 ---
 import Timeline from "../ui/timeline.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SectionLabel from "../ui/SectionLabel.astro";
 import data from "../../data/cv";
 ---
 
@@ -14,8 +13,6 @@ import data from "../../data/cv";
   />
 
   <div class="relative mt-12">
-    <SectionLabel text="Trayectoria" />
-
     <div class="rounded-2xl border border-borde bg-superficie/60 p-6 sm:p-8" data-reveal>
       <ol class="space-y-10 border-l border-borde">
         {data.experiencias.map((experiencia) => (

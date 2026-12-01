@@ -2,7 +2,6 @@
 import { Icon } from "astro-icon/components";
 import data from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SectionLabel from "../ui/SectionLabel.astro";
 
 const whatsapp = data.socialLinks.find((s) => s.name === "WhatsApp")!;
 ---
@@ -16,8 +15,6 @@ const whatsapp = data.socialLinks.find((s) => s.name === "WhatsApp")!;
   />
 
   <div class="relative mt-12">
-    <SectionLabel text="Servicios" />
-
     <div class="grid gap-6 md:grid-cols-3">
       {data.servicios.map((servicio, index) => (
         <article

@@ -2,7 +2,6 @@
 import { Icon } from "astro-icon/components";
 import data from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SectionLabel from "../ui/SectionLabel.astro";
 
 const faqSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -24,8 +23,6 @@ const faqSchema = JSON.stringify({
   />
 
   <div class="relative mt-12">
-    <SectionLabel text="Preguntas" />
-
     <div class="border-t border-borde">
       {data.faq.map((item, index) => (
         <details class="group border-b border-borde" data-reveal>

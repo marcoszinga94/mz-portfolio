@@ -1,7 +1,6 @@
 ---
 import { instalablesPublicos } from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SectionLabel from "../ui/SectionLabel.astro";
 import InstallableCard from "../ui/installableCard.astro";
 ---
 
@@ -14,8 +13,6 @@ import InstallableCard from "../ui/installableCard.astro";
   />
 
   <div class="relative mt-12">
-    <SectionLabel text="Instalables" />
-
     <div class="grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {instalablesPublicos.map((instalable, index) => (
         <div data-reveal data-reveal-delay={index * 100} class="min-w-0">

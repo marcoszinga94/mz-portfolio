@@ -1,7 +1,6 @@
 ---
 import Card from "../ui/card.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SectionLabel from "../ui/SectionLabel.astro";
 import WhatsAppButton from "../ui/WhatsAppButton.astro";
 import { proyectosPublicos } from "../../data/cv";
 
@@ -28,8 +27,6 @@ if (anchoIdx !== -1 && resto.length % 3 !== 0) {
   />
 
   <div class="relative mt-12">
-    <SectionLabel text="Proyectos" />
-
     <div data-reveal class="mb-6">
       <Card proyecto={destacado} featured index="01" />
     </div>

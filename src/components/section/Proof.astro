@@ -2,7 +2,6 @@
 import { Icon } from "astro-icon/components";
 import data, { proyectosPublicos } from "../../data/cv";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SectionLabel from "../ui/SectionLabel.astro";
 
 const metricas = data.metricas.map((metrica) =>
   metrica.etiqueta === "Proyectos web en producción"
@@ -20,8 +19,6 @@ const metricas = data.metricas.map((metrica) =>
   />
 
   <div class="relative mt-12">
-    <SectionLabel text="Resultados" />
-
     <div class="grid divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
       {metricas.map((metrica, index) => (
         <div data-reveal data-reveal-delay={index * 100} class="p-8">
