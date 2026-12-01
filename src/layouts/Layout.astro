@@ -11,8 +11,10 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  /** Evita que la página se indexe (por ejemplo, el 404). */
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 
 const siteUrl = (
   Astro.site?.href ??
@@ -83,6 +85,12 @@ const jsonLd = JSON.stringify({
       logo: ogImage,
       email: EMAIL,
       telephone: PHONE,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "La Carlota",
+        addressRegion: "Córdoba",
+        addressCountry: "AR",
+      },
       priceRange: "$$",
       currenciesAccepted: "ARS",
       areaServed,
@@ -157,13 +165,17 @@ const jsonLd = JSON.stringify({
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={NAME} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
     <meta
       name="keywords"
       content="desarrollo web La Carlota, desarrollo web Córdoba, software a medida, páginas web, sistemas a medida, mantenimiento web"
     />
     <meta name="theme-color" content="#000000" />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
