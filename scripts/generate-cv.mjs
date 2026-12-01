@@ -177,7 +177,7 @@ data.experiencias.forEach((exp, i) => {
 });
 
 // ==================== PROYECTOS ====================
-doc.y = checkPageBreak(80);
+doc.y = checkPageBreak(160);
 doc.y = addSectionHeader("PROYECTOS");
 
 proyectosPublicos.forEach((proy, i) => {

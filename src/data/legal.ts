@@ -10,9 +10,6 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-const disclaimer =
-  "Este texto es informativo y no constituye asesoramiento legal. Te recomiendo revisarlo con un profesional antes de publicar tu sitio.";
-
 export const legalDocuments: LegalDoc[] = [
   {
     id: "privacy",
@@ -78,7 +75,6 @@ export const legalDocuments: LegalDoc[] = [
         title: "Vigencia",
         paragraphs: [
           "Esta política puede actualizarse; la fecha de la última versión figura al inicio del documento. El uso continuado del sitio implica la aceptación de la versión vigente.",
-          disclaimer,
         ],
       },
     ],
@@ -151,7 +147,6 @@ export const legalDocuments: LegalDoc[] = [
         title: "Vigencia",
         paragraphs: [
           "Estos términos pueden actualizarse; la fecha de la versión vigente figura al inicio del documento.",
-          disclaimer,
         ],
       },
     ],

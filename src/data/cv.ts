@@ -45,6 +45,12 @@ const data: PortfolioData = {
   ],
   experiencias: [
     {
+      fecha: "2021 - Actualidad",
+      titulo: "Desarrollador Full Stack Freelance",
+      descripcion:
+        "Diseño y desarrollo webs, sistemas y apps a medida para negocios y profesionales. 7 proyectos web y 3 apps de escritorio publicados para clínicas, gimnasios, agro y educación.",
+    },
+    {
       fecha: "2025 - 2028",
       titulo: "Tecnicatura Superior en Desarrollo de Software",
       descripcion:
@@ -66,7 +72,8 @@ const data: PortfolioData = {
   proyectos: [
     {
       nombre: "Kura Medical",
-      descripcion: "Plataforma de gestión de historias clínicas.",
+      descripcion:
+        "Digitaliza historias clínicas, turnos, recetas y estudios en una sola plataforma para consultorios y centros de salud.",
       descripcionLarga:
         "Sistema completo de gestión clínica desarrollado con React, TypeScript y Supabase, diseñado para digitalizar por completo el historial médico de los pacientes y modernizar la administración de consultorios y centros de salud. Permite crear y gestionar historias clínicas electrónicas con soporte para recetas digitales, órdenes de estudios y derivaciones a especialistas. El módulo de turnos automatiza la asignación de horarios y envía recordatorios inteligentes para reducir las ausencias. Los profesionales pueden acceder al historial completo de cada paciente desde cualquier dispositivo, con búsqueda avanzada y filtros por fecha, especialidad o diagnóstico. Todo respaldado por Supabase con autenticación segura y permisos por rol.",
       imagen: "kura",
@@ -74,17 +81,9 @@ const data: PortfolioData = {
       tecnologias: ["React", "TailwindCSS", "TypeScript", "Supabase"],
     },
     {
-      nombre: "Argentista",
-      descripcion: "Proyecto personal para mostrar datos económicos de Argentina.",
-      descripcionLarga:
-        "Visualizador interactivo de indicadores económicos argentinos construido con Astro y React, diseñado para mantenerte al tanto de la compleja realidad económica del país con datos siempre actualizados. Consume múltiples APIs públicas en tiempo real para mostrar inflación, cotización del dólar oficial y blue, índices de riesgo país, tasas de interés y reservas del Banco Central. Los datos se presentan mediante gráficos dinámicos interactivos que permiten filtrar por rango de fechas, comparar indicadores entre sí y visualizar tendencias históricas. Incluye alertas personalizables para recibir notificaciones cuando ciertos indicadores alcanzan valores críticos, y un modo oscuro para facilitar la lectura nocturna.",
-      imagen: "argentista",
-      enlace: "https://argentista.vercel.app",
-      tecnologias: ["Astro", "React", "TailwindCSS"],
-    },
-    {
       nombre: "EspartaGym",
-      descripcion: "Sistema de gimnasio online para un gimnasio local.",
+      descripcion:
+        "Centraliza socios, planes, asistencias y pagos para ordenar la operación diaria del gimnasio.",
       descripcionLarga:
         "Plataforma integral para la administración de gimnasios desarrollada con Astro y React, pensada para simplificar la gestión diaria de centros deportivos. Permite registrar socios, asignar planes de entrenamiento personalizados y hacer seguimiento detallado del progreso físico de cada miembro. El panel administrativo centraliza el control de asistencias, la gestión de pagos y la comunicación directa con los socios a través de notificaciones push y correo electrónico. También incluye un módulo de reporting que genera estadísticas de retención, asistencia y rendimiento, facilitando la toma de decisiones para los dueños del gimnasio.",
       imagen: "espartagym",
@@ -93,7 +92,8 @@ const data: PortfolioData = {
     },
     {
       nombre: "TurnoMaster",
-      descripcion: "Plataforma para la gestión de turnos y citas.",
+      descripcion:
+        "Permite reservar turnos online, automatizar recordatorios y reducir las ausencias.",
       descripcionLarga:
         "Sistema completo de reservas online construido desde cero con Astro y React, diseñado para profesionales que necesitan optimizar su agenda sin complicaciones. Cuenta con un panel de administración intuitivo desde donde se gestionan horarios, servicios y profesionales de forma centralizada. Los clientes pueden reservar turnos en segundos, recibir recordatorios automáticos por correo electrónico y sincronizar sus citas con Google Calendar y otras plataformas. Además, incluye un sistema de notificaciones inteligentes que reduce las inasistencias y permite reprogramar sobre la marcha. Todo el flujo está optimizado para funcionar tanto en dispositivos móviles como en escritorio, garantizando una experiencia fluida sin importar desde dónde se acceda.",
       imagen: "turnomaster",
@@ -102,7 +102,8 @@ const data: PortfolioData = {
     },
     {
       nombre: "El Socorro",
-      descripcion: "Sitio web institucional para una empresa agrícola zonal.",
+      descripcion:
+        "Presenta el catálogo, la maquinaria y las novedades de la empresa en una web institucional rápida y clara.",
       descripcionLarga:
         "Web corporativa moderna construida con Astro y TailwindCSS para El Socorro SRL, una empresa del sector agropecuario con amplia trayectoria zonal. El sitio presenta un catálogo completo de productos y servicios agrícolas organizado por categorías, con fotos de alta calidad, descripciones técnicas y precios de referencia. Incluye una galería interactiva de maquinaria y proyectos realizados, un blog con noticias del sector y un formulario de contacto inteligente que deriva las consultas al área correspondiente. Todo el sitio está optimizado para SEO con meta tags, Open Graph y datos estructurados, logrando un excelente rendimiento en buscadores y una experiencia de navegación fluida tanto en desktop como en dispositivos móviles.",
       imagen: "elsocorro",
@@ -111,7 +112,8 @@ const data: PortfolioData = {
     },
     {
       nombre: "EduGestionAR",
-      descripcion: "Sistema de gestión escolar para DigitalMente.",
+      descripcion:
+        "Ordena alumnos, cursos, asistencia y comunicación en una plataforma de gestión escolar.",
       descripcionLarga:
         "Sitio de producto de EduGestionAR, el sistema de gestión escolar desarrollado por DigitalMente. Presenta los módulos de alumnos, cursos, asistencia, calificaciones y comunicación, con capturas reales, documentación, requisitos y una demo descargable. La web está pensada para que una institución entienda el alcance del sistema y pueda evaluarlo sin fricción.",
       imagen: "edugestionar",
@@ -121,13 +123,24 @@ const data: PortfolioData = {
     },
     {
       nombre: "Nivel Superior El Nacional",
-      descripcion: "Sitio institucional de la Escuela Superior El Nacional.",
+      descripcion:
+        "Reúne carreras, inscripción, la muestra de astronomía y los videojuegos educativos en un solo sitio.",
       descripcionLarga:
         "Sitio institucional de la Escuela Superior El Nacional con las carreras, la inscripción y la difusión de un taller de introducción a la programación. Incluye la muestra «Astrónomos por un día», un catálogo de videojuegos educativos creados por estudiantes y su reproducción en el navegador con Pyodide y WebAssembly. El contenido se administra desde módulos de datos y la navegación conserva los enlaces históricos.",
       imagen: "nivelsuperior",
       enlace: "https://nivelsuperiorelnacional.vercel.app",
       tecnologias: ["Astro", "React", "TailwindCSS", "TypeScript"],
       publico: true,
+    },
+    {
+      nombre: "Argentista",
+      descripcion:
+        "Proyecto personal: visualiza inflación, dólar y riesgo país con datos públicos actualizados.",
+      descripcionLarga:
+        "Visualizador interactivo de indicadores económicos argentinos construido con Astro y React, diseñado para mantenerte al tanto de la compleja realidad económica del país con datos siempre actualizados. Consume múltiples APIs públicas en tiempo real para mostrar inflación, cotización del dólar oficial y blue, índices de riesgo país, tasas de interés y reservas del Banco Central. Los datos se presentan mediante gráficos dinámicos interactivos que permiten filtrar por rango de fechas, comparar indicadores entre sí y visualizar tendencias históricas. Incluye alertas personalizables para recibir notificaciones cuando ciertos indicadores alcanzan valores críticos, y un modo oscuro para facilitar la lectura nocturna.",
+      imagen: "argentista",
+      enlace: "https://argentista.vercel.app",
+      tecnologias: ["Astro", "React", "TailwindCSS"],
     },
   ],
   instalables: [
