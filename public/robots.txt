@@ -4,4 +4,4 @@ Allow: /
 # No indexar páginas de error
 Disallow: /404
 
-Sitemap: https://marcoszinga.vercel.app/sitemap-index.xml
+Sitemap: https://marcoszingaretti.com.ar/sitemap-index.xml

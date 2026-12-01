@@ -19,7 +19,7 @@ const { title, description, noindex = false } = Astro.props;
 const siteUrl = (
   Astro.site?.href ??
   import.meta.env.PUBLIC_SITE_URL ??
-  "https://marcoszinga.vercel.app"
+  "https://marcoszingaretti.com.ar"
 ).replace(/\/$/, "");
 
 const canonical = new URL(Astro.url.pathname, siteUrl).href;

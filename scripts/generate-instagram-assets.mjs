@@ -186,7 +186,7 @@ function slideCta(h) {
       <h2 class="grad" style="font-size:88px">Contame tu idea</h2>
       <p class="lead">Te respondo en menos de 24 horas. Sin costo y sin compromiso.</p>
       <div class="pill">${icon("whatsapp-logo", 40, "#ffffff")} Hablar por WhatsApp</div>
-      <div class="site">marcoszinga.vercel.app</div>
+      <div class="site">marcoszingaretti.com.ar</div>
     </div>`,
     `
     .pill { display:inline-flex;align-items:center;gap:18px;background:#ff3b3b;color:#fff;font-size:36px;font-weight:700;border-radius:9999px;padding:30px 52px; }
@@ -271,7 +271,7 @@ function bannerHtml() {
         <ul class="ct">
           <li><span class="cico">${icon("whatsapp-logo", 36, "#ff3b3b")}</span>+54 9 358 440 6950</li>
           <li><span class="cico">${icon("envelope-simple", 36, "#ff3b3b")}</span>marcoszinga94@gmail.com</li>
-          <li><span class="cico">${icon("globe", 36, "#ff3b3b")}</span>marcoszinga.vercel.app</li>
+          <li><span class="cico">${icon("globe", 36, "#ff3b3b")}</span>marcoszingaretti.com.ar</li>
           <li><span class="cico">${icon("instagram-logo", 36, "#ff3b3b")}</span>@marcosfzinga</li>
         </ul>
         <div class="pill">${icon("whatsapp-logo", 34, "#ffffff")} Pedí tu presupuesto</div>

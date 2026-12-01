@@ -149,7 +149,7 @@ function sceneHtml(beats, persist = "", motion = "", theme = "") {
       <div class="brand"><span class="badge">MZ</span> Marcos Zingaretti</div>
       ${persist ? `<div class="persist">${persist}</div>` : ""}
       <div class="beats">${beatsHtml}</div>
-      <div class="foot">marcoszinga.vercel.app</div>
+      <div class="foot">marcoszingaretti.com.ar</div>
     </div>
     <script>${RENDER_SCRIPT}${motion ? `window.sceneMotion=function(t){${motion}};render(0);` : ""}</script>
   </body></html>`;
@@ -293,7 +293,7 @@ const scenes = [
           `<div class="ico">${icon(serviceIcon(s), 74, "#ff3b3b")}</div><div class="mid">${s.nombre}</div><p>${s.descripcion}</p>`,
         ),
       ),
-      beat(6.4, 7.8, `<div class="big grad">Hablemos</div><p>marcoszinga.vercel.app</p>`),
+      beat(6.4, 7.8, `<div class="big grad">Hablemos</div><p>marcoszingaretti.com.ar</p>`),
     ],
   },
   {
@@ -314,7 +314,7 @@ const scenes = [
       beat(0.2, 1.7, `<div class="big grad">¿Tu web te<br />trae clientes?</div>`),
       beat(1.7, 3.1, `<div class="big">Te ayudo a cambiarlo</div>`),
       beat(3.1, 4.6, `<div class="mid">Consulta inicial sin costo</div><p>Sin compromiso</p>`),
-      beat(4.6, 6.2, `<div class="big accent">Hablemos</div><p>marcoszinga.vercel.app</p>`),
+      beat(4.6, 6.2, `<div class="big accent">Hablemos</div><p>marcoszingaretti.com.ar</p>`),
     ],
   },
   {

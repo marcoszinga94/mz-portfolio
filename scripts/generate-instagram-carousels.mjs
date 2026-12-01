@@ -22,7 +22,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "public/Images/Instagram/carruseles");
 const DEBUG_PORT = Number(process.env.CHROME_PORT || 9356);
 const HANDLE = "@marcosfzinga";
-const SITE = "marcoszinga.vercel.app";
+const SITE = "marcoszingaretti.com.ar";
 
 const carousels = (await import("../src/data/carousels.ts")).default;
 const ph = JSON.parse(

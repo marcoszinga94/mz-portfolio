@@ -7,7 +7,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-**Demo:** https://marcoszinga.vercel.app
+**Demo:** https://marcoszingaretti.com.ar
 
 ## Características
 
@@ -86,9 +86,14 @@ Astro sirve el sitio en `http://localhost:4321` por defecto.
 
 ## Despliegue
 
-Pensado para Vercel con el adapter y Analytics ya configurados. La URL canónica se toma
-de `PUBLIC_SITE_URL` y, si no está definida, usa la del sitio publicado. El workflow
-`.github/workflows/update-project-shots.yml` actualiza las capturas cada lunes.
+Pensado para Vercel con el adapter y Analytics ya configurados. El dominio es
+`marcoszingaretti.com.ar` (DonWeb) y la URL canónica se toma de `PUBLIC_SITE_URL`:
+
+```bash
+PUBLIC_SITE_URL=https://marcoszingaretti.com.ar
+```
+
+El workflow `.github/workflows/update-project-shots.yml` actualiza las capturas cada lunes.
 
 ## Estado del proyecto
 

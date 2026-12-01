@@ -114,7 +114,7 @@ doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.claro);
 doc.text("Córdoba, Argentina  ·  marcoszinga94@gmail.com  ·  +54 9 358 440 6950", MARGIN, 92, {
   width: CONTENT_WIDTH,
 });
-doc.text("github.com/marcoszinga94  ·  marcoszinga.vercel.app", MARGIN, 105, {
+doc.text("github.com/marcoszinga94  ·  marcoszingaretti.com.ar", MARGIN, 105, {
   width: CONTENT_WIDTH,
 });
 

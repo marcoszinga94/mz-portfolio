@@ -14,7 +14,7 @@ interface Props {
 
 const { ciudad, provincia, heading, intro, faqs } = Astro.props;
 
-const site = (Astro.site?.href ?? "https://marcoszinga.vercel.app").replace(/\/$/, "");
+const site = (Astro.site?.href ?? "https://marcoszingaretti.com.ar").replace(/\/$/, "");
 const pageUrl = `${site}${Astro.url.pathname}`.replace(/\/$/, "");
 
 const whatsapp = data.socialLinks.find((s) => s.name === "WhatsApp")!;
